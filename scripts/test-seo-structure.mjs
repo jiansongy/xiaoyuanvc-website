@@ -226,9 +226,12 @@ if (!existsSync(join(root, "dist/index.html"))) {
       assert.match(read(`dist/resources/${slug}.html`), /noindex/);
     }
     assert.ok(![...actual].some((url) => url.includes("camp-3")));
-    assert.match(
-      sitemap,
-      /<loc>https:\/\/xiaoyuanvc\.com\/resources\/china-hackathon-statistics<\/loc><lastmod>2026-11-02<\/lastmod>/,
+    const calendarDate = read("resources/china-hackathon-statistics.html")
+      .match(/<time datetime="(\d{4}-\d{2}-\d{2})">\1 更新<\/time>/)?.[1];
+    assert.ok(calendarDate, "赛事日历应显示更新日期");
+    assert.ok(
+      sitemap.includes(`<loc>https://xiaoyuanvc.com/resources/china-hackathon-statistics</loc><lastmod>${calendarDate}</lastmod>`),
+      "赛事日历的 sitemap 更新时间应与页面一致",
     );
     assert.match(
       sitemap,
