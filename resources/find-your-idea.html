@@ -18,6 +18,19 @@
         "publisher": { "@id": "https://xiaoyuanvc.com/#org" }
       }
     </script>
+    <!-- GA4 -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-LP5EB2HW33"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-LP5EB2HW33");
+    </script>
     <style>
       *,
       *::before,
@@ -1113,6 +1126,11 @@
             <p class="step-desc">
               把你的技能转化为定位想法。对每个技能问自己：「谁可能付钱让我帮他们解决这个？」
             </p>
+            <div class="tool-contrast-box">
+              <strong>怎么写才够具体？</strong><br />
+              ❌ 偏泛：<code>大学生</code> — <code>找不到合适的兼职</code><br />
+              ✅ 具体：<code>课表经常临时变动的大二学生</code> — <code>找周末兼职怕临时换班被扣钱</code>
+            </div>
             <div class="tbl-wrap">
               <table class="tbl">
                 <thead>
@@ -2173,10 +2191,72 @@
           renderHistoryList();
         }
 
+        function buildFirstInterviewTask() {
+          const gold = S.medals && S.medals.gold ? S.medals.gold : {};
+          const targetPerson =
+            (gold.p && gold.p.trim()) ||
+            (S.refs && S.refs.top1 && S.refs.top1.trim()) ||
+            "你的金奖目标用户";
+          const targetProblem =
+            (gold.q && gold.q.trim()) || "你最想帮他们解决的具体问题";
+          return [
+            "本周第一次用户访谈任务（校园VC 发现你的创业想法）",
+            "1. 找谁：本周内找 3 位「" + targetPerson + "」（优先身边同学、社团群或熟人引荐）",
+            "2. 问什么：别先推销方案，问清对方最近一次遇到「" +
+              targetProblem +
+              "」时怎么解决的、花了多少时间或钱、最烦哪一步",
+            "3. 记什么：记下日期、对方原话和现有替代办法；聊完 3 个人后再决定继续、调整还是换方向",
+          ].join("\n");
+        }
+
+        window.copyInterviewTask = function () {
+          const text = buildFirstInterviewTask();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(text)
+              .then(function () {
+                window.XYVCToolUI.message("已复制本周访谈任务");
+              })
+              .catch(function () {
+                window.XYVCToolUI.message("复制失败，请手动复制下方访谈要点。");
+              });
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              if (document.execCommand("copy"))
+                window.XYVCToolUI.message("已复制本周访谈任务");
+              else window.XYVCToolUI.message("复制失败，请手动复制下方访谈要点。");
+            } catch (e) {
+              window.XYVCToolUI.message("复制失败，请手动复制下方访谈要点。");
+            }
+            document.body.removeChild(ta);
+          }
+        };
+
         function renderNextToolSuggestions() {
           const box = document.getElementById("nextToolBox");
           if (!box) return;
-          box.innerHTML = '<p>选一个方向，找一位你能联系到的人，问清他最近一次遇到这个问题时怎样解决。记录事实，再决定是否继续。</p><a href="./rate-your-idea">学生创业自检：整理下一步需要验证的假设 →</a>';
+          const gold = S.medals && S.medals.gold ? S.medals.gold : {};
+          const focusLabel =
+            gold.p && gold.q
+              ? gold.p + " — " + gold.q
+              : gold.p || (S.refs && S.refs.top1) || "你排第一的候选方向";
+          box.innerHTML =
+            '<div class="tool-contrast-box" style="margin-top:6px">' +
+            "<strong>先选 1 个方向，这周约 3 个人聊一次真实经历：</strong>" +
+            esc(focusLabel) +
+            '<div style="margin-top:8px"><button type="button" class="btn btn-primary" style="min-height:44px" onclick="window.copyInterviewTask()">📋 一键复制本周访谈任务</button></div>' +
+            "</div>" +
+            '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:13px">' +
+            '<a href="./rate-your-idea" style="color:#2563eb;font-weight:600;text-decoration:none">→ 用「学生创业自检」梳理下一步最该验证的假设</a>' +
+            '<a href="./how-to-find-first-users" style="color:#2563eb;text-decoration:none">📖 延伸指南：大学生 AI 产品如何找到第一批真实用户</a>' +
+            '<a href="./how-to-validate-demand" style="color:#2563eb;text-decoration:none">📖 延伸指南：大学生创业想法如何验证市场需求</a>' +
+            "</div>";
         }
 
         function renderHistoryList() {
@@ -2689,55 +2769,12 @@ ${rows || "（暂无填写）"}
             .replace(/"/g, "&quot;");
         }
 
-        // 轻量 Markdown 渲染（无外部依赖）
+        // 统一调用共享 Markdown 渲染器，防止符号泄漏
         function renderMd(text) {
-          if (!text) return "";
-          let t = text
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-          // bold
-          t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-          // headings
-          t = t.replace(
-            /^### (.+)$/gm,
-            '<h4 style="font-size:14px;font-weight:600;margin:12px 0 4px;color:#1e293b">$1</h4>',
-          );
-          t = t.replace(
-            /^## (.+)$/gm,
-            '<h3 style="font-size:15px;font-weight:700;margin:14px 0 5px;color:#1e293b">$1</h3>',
-          );
-          t = t.replace(
-            /^# (.+)$/gm,
-            '<h3 style="font-size:15px;font-weight:700;margin:14px 0 5px;color:#1e293b">$1</h3>',
-          );
-          // horizontal rule
-          t = t.replace(
-            /^---+$/gm,
-            '<hr style="border:none;border-top:1px solid #e5e7eb;margin:10px 0">',
-          );
-          // bullet list items
-          t = t.replace(/^[*-] (.+)$/gm, '<li style="margin:3px 0">$1</li>');
-          // wrap consecutive <li> in <ul>
-          t = t.replace(
-            /((?:<li[^>]*>[^\n]*<\/li>\n?)+)/g,
-            '<ul style="padding-left:18px;margin:6px 0">$1</ul>',
-          );
-          // split on double newlines, wrap non-block content in <p>
-          return t
-            .split(/\n\n+/)
-            .map(function (block) {
-              block = block.trim();
-              if (!block) return "";
-              if (/^<(h[1-6]|ul|ol|hr)/.test(block)) return block;
-              return (
-                '<p style="margin:0 0 10px">' +
-                block.replace(/\n/g, "<br>") +
-                "</p>"
-              );
-            })
-            .filter(Boolean)
-            .join("");
+          if (window.XYVCToolUI && window.XYVCToolUI.renderMarkdown) {
+            return window.XYVCToolUI.renderMarkdown(text);
+          }
+          return esc(text).replace(/\n/g, "<br>");
         }
 
         // Expose S for inline handlers

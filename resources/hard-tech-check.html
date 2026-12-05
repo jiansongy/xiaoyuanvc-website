@@ -6,6 +6,19 @@
     <title>硬科技创业自检 | 校园VC</title>
     <meta name="description" content="免费硬科技创业自检工具：用 6 个问题判断项目阶段、成果转化条件和当前瓶颈，并获得 AI 生成的优先行动建议。" />
     <link rel="canonical" href="https://xiaoyuanvc.com/resources/hard-tech-check" />
+    <!-- GA4 -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-LP5EB2HW33"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-LP5EB2HW33");
+    </script>
     <style>
       *,
       *::before,
@@ -790,6 +803,9 @@
             </p>
           </div>
           <div class="tool-intro-start"><p>项目来自实验室、技术成果或专利？回答六个问题，整理技术、产权、团队和客户验证的下一步。</p>
+            <p style="font-size: 13px; color: #64748b; margin-top: -4px">
+              如果是校园服务、内容或基于成熟技术的软件项目，更适合用 <a href="./rate-your-idea" style="color: #c2410c; font-weight: 600">学生创业自检 →</a>
+            </p>
 <button
               class="btn btn-primary btn-full"
               onclick="startApp()"
@@ -947,6 +963,9 @@
         >
           这一页在验证什么：你的技术到底停留在论文、实验室，还是已经走到外部可验证的阶段。
         </div>
+        <div class="tool-inline-glossary">
+          <strong>白话速查（TRL / 技术成熟度）：</strong>不是问算法或材料有多前沿，而是问它能不能离开实验室、交给外人试用。例：<strong>实验室原型</strong> = 只能在固定台架/仿真数据上跑通；<strong>外部验证</strong> = 已在合作工厂、医院或客户现场跑过测试。
+        </div>
         <div class="radio-grid" id="trlGrid">
           <label
             class="radio-card"
@@ -1003,6 +1022,9 @@
           style="margin: 12px 0 16px; padding: 10px 12px; border-radius: 10px; background: #fff7ed; color: #9a3412; font-size: 13px; line-height: 1.7"
         >
           这一页在验证什么：这项成果未来到底归谁、谁能拍板授权，以及团队是否真的具备往下推的组织基础。
+        </div>
+        <div class="tool-inline-glossary">
+          <strong>白话速查（IP 归属与成果转化）：</strong>简单说就是“专利/代码/样品在法律上算谁的、谁有权同意拿去商用”。如果使用了学校经费或实验室设备，对外演示或注册公司前，建议先向导师和校内成果转化部门核实授权方式。
         </div>
         <div class="radio-grid" id="ipGrid">
           <label class="radio-card" data-v="school" data-testid="radio-school">
@@ -1207,7 +1229,10 @@
             >
               <input type="radio" name="path" value="product" />
               <div class="radio-dot"></div>
-              <div><div class="radio-label">卖产品 / 硬件</div></div>
+              <div>
+                <div class="radio-label">卖产品 / 硬件</div>
+                <div class="radio-sub">交付标准化设备、模组或软硬件一体产品，可复制销售</div>
+              </div>
             </label>
             <label
               class="radio-card"
@@ -1216,7 +1241,10 @@
             >
               <input type="radio" name="path" value="project" />
               <div class="radio-dot"></div>
-              <div><div class="radio-label">做项目 / 定制服务</div></div>
+              <div>
+                <div class="radio-label">做项目 / 定制服务</div>
+                <div class="radio-sub">按单个企业客户需求做定制研发或试点部署，回款快但依赖人力</div>
+              </div>
             </label>
             <label
               class="radio-card"
@@ -1225,7 +1253,10 @@
             >
               <input type="radio" name="path" value="license" />
               <div class="radio-dot"></div>
-              <div><div class="radio-label">技术转让 / 授权</div></div>
+              <div>
+                <div class="radio-label">技术转让 / 授权</div>
+                <div class="radio-sub">把专利、算法或工艺授权给行业大企业量产，收许可费或分成</div>
+              </div>
             </label>
             <label
               class="radio-card"
@@ -2812,30 +2843,16 @@
           );
         }
 
-        // ── MARKDOWN RENDERER (minimal) ──
+        // ── MARKDOWN RENDERER (shared) ──
         function renderMd(text) {
-          return text
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(
-              /### (.+)/g,
-              '<h3 style="font-size:15px;font-weight:700;color:#C2410C;margin:16px 0 8px;padding-bottom:6px;border-bottom:2px solid #FFF7ED">$1</h3>',
-            )
-            .replace(
-              /## (.+)/g,
-              '<h2 style="font-size:16px;font-weight:700;margin:12px 0 6px">$1</h2>',
-            )
-            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-            .replace(/①|②|③/g, function (s) {
-              return '<strong style="color:var(--orange)">' + s + "</strong>";
-            })
-            .replace(/▓/g, '<span style="color:var(--orange)">▓</span>')
-            .replace(
-              /▶/g,
-              '<span style="color:var(--orange);font-weight:700">▶</span>',
-            )
-            .replace(/\n/g, "<br>");
+          if (window.XYVCToolUI && window.XYVCToolUI.renderMarkdown) {
+            return window.XYVCToolUI.renderMarkdown(text, {
+              headingColor: "#C2410C",
+              headingBorder: "#FFF7ED",
+              highlightSymbols: true,
+            });
+          }
+          return esc(text).replace(/\n/g, "<br>");
         }
 
         function renderStagePath() {

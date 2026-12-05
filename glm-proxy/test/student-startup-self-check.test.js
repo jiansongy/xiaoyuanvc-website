@@ -10,6 +10,7 @@ const {
   buildHeuristicLayer,
   buildInputSnapshot,
   buildManualChecklist,
+  buildReasoningMessages,
   calculateInputSimilarity,
   combineDimensionScores,
   getTotalScore,
@@ -199,4 +200,31 @@ test("dimension strategy picks concrete action ids by missing evidence", functio
   assert.equal(selectActionIdForDimension("problem", snapshot), "Action_001");
   assert.equal(selectActionIdForDimension("mvp", snapshot), "Action_021");
   assert.equal(selectActionIdForDimension("team", snapshot), "Action_031");
+});
+
+test("gentle and roast prompts differentiate tone while keeping identical score anchors", function () {
+  const snapshot = buildInputSnapshot({
+    product: "做一个帮大学生匹配周末兼职的微信小程序。",
+    audience: "课表经常变动的大二学生",
+    model: "以后再考虑收费",
+    stage: "只有想法",
+    team: "计算机专业学生",
+    validationPlan: "先写完代码再说",
+  });
+
+  const gentle = buildReasoningMessages(snapshot, "gentle");
+  const roast = buildReasoningMessages(snapshot, "roast");
+
+  assert.notEqual(gentle[0].content, roast[0].content);
+  assert.notEqual(gentle[1].content, roast[1].content);
+  assert.match(gentle[0].content, /温柔导师/);
+  assert.match(roast[0].content, /毒舌 VC/);
+
+  const extractAnchorScores = function (prompt) {
+    return Array.from(prompt.matchAll(/"dimensionScores":\{[^}]+\}/g)).map(function (m) {
+      return m[0];
+    });
+  };
+  assert.deepEqual(extractAnchorScores(gentle[1].content), extractAnchorScores(roast[1].content));
+  assert.equal(extractAnchorScores(gentle[1].content).length, 4);
 });

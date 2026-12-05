@@ -749,7 +749,9 @@
     }
     #tools .resource-card__question { font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
     #tools .resource-card__title { font-size: 0.875rem; color: var(--color-text-secondary); }
+    #tools .resource-card__duration { display: inline-flex; align-items: center; gap: 0.25rem; align-self: flex-start; padding: 2px 9px; border-radius: 999px; background: var(--color-bg-secondary, #f1f5f9); color: var(--color-text-secondary); font-size: 0.75rem; font-weight: 600; }
     #tools .resource-card__action { margin-top: auto; padding-top: 0.5rem; color: var(--color-brand); font-size: 0.875rem; font-weight: 600; }
+    .tools-routing-note { max-width: 760px; margin: 0.75rem auto 0; padding: 0.65rem 1rem; border-radius: 10px; background: rgba(37, 99, 235, 0.06); border: 1px solid rgba(37, 99, 235, 0.14); color: var(--color-text-secondary); font-size: 0.84rem; line-height: 1.65; }
     .resource-card__meta {
       display: flex;
       align-items: center;
@@ -1146,35 +1148,41 @@
         <span class="section__eyebrow">互动工具</span>
         <h2 class="section__title">你现在想解决什么？</h2>
         <p class="section__desc">选择最贴近你当前问题的工具，无需按顺序完成。AI帮助整理想法，真实反馈需要你自己去获得。</p>
+        <p class="tools-routing-note">分流提示：用成熟技术做校园服务、软件或内容 → 选<strong>「学生创业自检」</strong>；基于实验室成果、硬件或专利做转化 → 选<strong>「硬科技创业自检」</strong>。</p>
       </div>
       <div class="resource-grid fade-in">
         <a href="find-what-you-want" class="resource-card" id="tool-find-what-you-want">
           <p class="resource-card__question">我还不知道自己想做什么</p>
           <h3 class="resource-card__title">如何找到想做的事</h3>
+          <span class="resource-card__duration">⏱ 约 8–12 分钟 · 自动保存</span>
           <p class="resource-card__excerpt">梳理喜欢、擅长和价值观，得到几个可尝试的方向。</p>
           <span class="resource-card__action">开始使用 →</span>
         </a>
         <a href="find-your-idea" class="resource-card" id="tool-find-your-idea">
           <p class="resource-card__question">我想创业，但还没有点子</p>
           <h3 class="resource-card__title">发现你的创业想法</h3>
+          <span class="resource-card__duration">⏱ 约 10–15 分钟 · 自动保存</span>
           <p class="resource-card__excerpt">结合你的技能、人群和问题，整理三个待验证的候选方向。</p>
           <span class="resource-card__action">开始使用 →</span>
         </a>
         <a href="rate-your-idea" class="resource-card" id="tool-rate-your-idea">
           <p class="resource-card__question">我有个点子，想查查哪里需要验证</p>
           <h3 class="resource-card__title">学生创业自检</h3>
+          <span class="resource-card__duration">⏱ 约 3–5 分钟</span>
           <p class="resource-card__excerpt">描述产品、用户和验证计划，找出薄弱假设和下一步。AI分数仅供自检。</p>
           <span class="resource-card__action">开始使用 →</span>
         </a>
         <a href="hard-tech-check" class="resource-card" id="tool-hard-tech-check">
           <p class="resource-card__question">我的项目来自实验室、技术成果或专利</p>
           <h3 class="resource-card__title">硬科技创业自检</h3>
+          <span class="resource-card__duration">⏱ 约 3–5 分钟</span>
           <p class="resource-card__excerpt">从技术、产权、团队和客户入手，找出转化过程中需要验证的重点。</p>
           <span class="resource-card__action">开始使用 →</span>
         </a>
         <a href="entrecoach" class="resource-card" id="tool-entrecoach">
           <p class="resource-card__question">我有个想法，想一步步做出尝试</p>
           <h3 class="resource-card__title">创业教练</h3>
+          <span class="resource-card__duration">⏱ 约 15–25 分钟 · 可随时暂存续做</span>
           <p class="resource-card__excerpt">先写一句话想法，再整理九步方案草稿。真实访谈、制作和测试仍需自己完成。</p>
           <span class="resource-card__action">开始使用 →</span>
         </a>

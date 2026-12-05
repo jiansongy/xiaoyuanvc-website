@@ -55,3 +55,27 @@ body[data-tool="find-your-idea"][data-tool-view="result"] #medalGrid { display: 
 
 .tool-ui-active .choices-hint { display: none; }
 #tool-session-status { white-space: pre-line; }
+
+/* Shared Markdown output styles to prevent raw symbol leaks across tools. */
+.tool-md-h3 { font-size: 15px; font-weight: 700; color: #1e293b; margin: 14px 0 6px; line-height: 1.45; }
+.tool-md-h4 { font-size: 14px; font-weight: 700; color: #1e293b; margin: 12px 0 4px; line-height: 1.45; }
+.tool-md-p { margin: 0 0 10px; line-height: 1.7; overflow-wrap: anywhere; }
+.tool-md-p:last-child { margin-bottom: 0; }
+.tool-md-list { padding-left: 20px; margin: 6px 0 10px; }
+.tool-md-list li { margin: 4px 0; line-height: 1.65; overflow-wrap: anywhere; }
+.tool-md-hr { border: none; border-top: 1px solid #e5e7eb; margin: 12px 0; }
+.tool-md-quote { margin: 8px 0 10px; padding: 8px 12px; border-left: 3px solid #cbd5e1; background: rgba(15, 23, 42, 0.03); color: #334155; border-radius: 0 6px 6px 0; font-size: 13px; line-height: 1.65; }
+.tool-md-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: rgba(15, 23, 42, 0.06); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.tool-md-pre { margin: 8px 0 10px; padding: 10px 12px; background: #0f172a; color: #f8fafc; border-radius: 8px; overflow-x: auto; font-size: 12px; line-height: 1.6; }
+.tool-md-pre code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: none; padding: 0; color: inherit; }
+.tool-md-table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 12px; -webkit-overflow-scrolling: touch; }
+.tool-md-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+.tool-md-table th, .tool-md-table td { border: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; line-height: 1.5; }
+.tool-md-table th { background: #f8fafc; font-weight: 700; color: #1e293b; white-space: nowrap; }
+.tool-md-link { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+
+/* Shared compact callout & action-card primitives for low-friction tool guidance. */
+.tool-contrast-box { margin: 10px 0 14px; padding: 11px 13px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 13px; line-height: 1.65; color: #334155; }
+.tool-contrast-box strong { color: #0f172a; }
+.tool-inline-glossary { margin: 8px 0 12px; padding: 9px 12px; border-radius: 8px; border: 1px solid #fed7aa; background: #fffbeb; font-size: 12.5px; line-height: 1.65; color: #7c2d12; }
+.tool-inline-glossary strong { color: #9a3412; }

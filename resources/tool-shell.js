@@ -61,5 +61,146 @@
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
   }
-  window.XYVCToolUI = { message: function (text) { window.XYVCToolSession.notice(text, /已复制|已保存|已获得|已完成/.test(text) ? "info" : "error"); }, register: register, update: schedule, visible: visible, error: function (text, el) { window.XYVCToolSession.notice(text, "error"); if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } } };
+  function escapeHtml(text) {
+    return String(text == null ? "" : text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function renderInlineMarkdown(escapedLine, options) {
+    var codes = [];
+    var s = String(escapedLine || "").replace(/`([^`\n]+)`/g, function (_, code) {
+      codes.push('<code class="tool-md-code">' + code + "</code>");
+      return "\u0000CODE" + (codes.length - 1) + "\u0000";
+    });
+    s = s.replace(/\[([^\]\n]+)\]\(((?:https?:\/\/|\/|\.\/)[^)\s]+)\)/g, function (_, label, url) {
+      return '<a class="tool-md-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+    });
+    s = s.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/__([^_\n]+?)__/g, "<strong>$1</strong>");
+    s = s.replace(/~~([^~\n]+?)~~/g, "<del>$1</del>");
+    s = s.replace(/(^|[^*\\])\*([^*\n]+?)\*(?!\*)/g, "$1<em>$2</em>");
+    if (options && options.highlightSymbols) {
+      s = s
+        .replace(/①|②|③/g, function (sym) { return '<strong style="color:var(--orange, #c2410c)">' + sym + "</strong>"; })
+        .replace(/▓/g, '<span style="color:var(--orange, #f97316)">▓</span>')
+        .replace(/▶/g, '<span style="color:var(--orange, #f97316);font-weight:700">▶</span>');
+    }
+    return s.replace(/\u0000CODE(\d+)\u0000/g, function (_, idx) { return codes[Number(idx)] || ""; });
+  }
+  function parseTableCells(line) {
+    return line.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (cell) { return cell.trim(); });
+  }
+  function isTableSeparator(cells) {
+    if (!cells.length) return false;
+    var joined = cells.join("|");
+    return /^[\s:\-|]+$/.test(joined) && joined.indexOf("-") !== -1;
+  }
+  function renderMarkdown(text, options) {
+    if (!text) return "";
+    var opts = options || {};
+    var lines = escapeHtml(String(text).replace(/\r\n?/g, "\n")).split("\n");
+    var html = [];
+    var i = 0;
+    function headingStyle(level) {
+      if (opts.headingColor && level >= 3) {
+        return ' style="color:' + opts.headingColor + (opts.headingBorder ? ";padding-bottom:6px;border-bottom:2px solid " + opts.headingBorder : "") + '"';
+      }
+      return "";
+    }
+    while (i < lines.length) {
+      var trimmed = lines[i].trim();
+      if (!trimmed) { i++; continue; }
+      if (/^```/.test(trimmed)) {
+        var codeLines = [];
+        i++;
+        while (i < lines.length && !/^```/.test(lines[i].trim())) { codeLines.push(lines[i]); i++; }
+        if (i < lines.length && /^```/.test(lines[i].trim())) i++;
+        html.push('<pre class="tool-md-pre"><code>' + codeLines.join("\n") + "</code></pre>");
+        continue;
+      }
+      if (trimmed.charAt(0) === "|" && trimmed.indexOf("|", 1) !== -1) {
+        var rows = [];
+        while (i < lines.length && lines[i].trim().charAt(0) === "|") {
+          rows.push(parseTableCells(lines[i].trim()));
+          i++;
+        }
+        if (rows.length >= 2 && isTableSeparator(rows[1])) {
+          var ths = rows[0].map(function (cell) { return "<th>" + renderInlineMarkdown(cell, opts) + "</th>"; }).join("");
+          var trs = rows.slice(2).map(function (row) {
+            return "<tr>" + row.map(function (cell) { return "<td>" + renderInlineMarkdown(cell, opts) + "</td>"; }).join("") + "</tr>";
+          }).join("");
+          html.push('<div class="tool-md-table-wrap"><table class="tool-md-table"><thead><tr>' + ths + "</tr></thead><tbody>" + trs + "</tbody></table></div>");
+          continue;
+        }
+        html.push('<p class="tool-md-p">' + rows.map(function (row) { return renderInlineMarkdown(row.join(" | "), opts); }).join("<br>") + "</p>");
+        continue;
+      }
+      var heading = trimmed.match(/^(#{1,6})\s+(.+?)\s*#*$/);
+      if (heading) {
+        var level = heading[1].length;
+        var tag = level <= 2 ? "h3" : "h4";
+        html.push("<" + tag + ' class="tool-md-h' + (level <= 2 ? "3" : "4") + '"' + headingStyle(level) + ">" + renderInlineMarkdown(heading[2], opts) + "</" + tag + ">");
+        i++;
+        continue;
+      }
+      if (/^(?:---+|\*\*\*+|___+)$/.test(trimmed)) {
+        html.push('<hr class="tool-md-hr">');
+        i++;
+        continue;
+      }
+      if (/^&gt;\s?/.test(trimmed)) {
+        var quotes = [];
+        while (i < lines.length && /^&gt;\s?/.test(lines[i].trim())) {
+          quotes.push(renderInlineMarkdown(lines[i].trim().replace(/^&gt;\s?/, ""), opts));
+          i++;
+        }
+        html.push('<blockquote class="tool-md-quote">' + quotes.join("<br>") + "</blockquote>");
+        continue;
+      }
+      if (/^[-*•]\s+/.test(trimmed)) {
+        var ulItems = [];
+        while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+          ulItems.push("<li>" + renderInlineMarkdown(lines[i].trim().replace(/^[-*•]\s+/, ""), opts) + "</li>");
+          i++;
+        }
+        html.push('<ul class="tool-md-list">' + ulItems.join("") + "</ul>");
+        continue;
+      }
+      if (/^(?:\d+\.\s+|\d+[)）、]\s*)/.test(trimmed)) {
+        var olItems = [];
+        while (i < lines.length && /^(?:\d+\.\s+|\d+[)）、]\s*)/.test(lines[i].trim())) {
+          olItems.push("<li>" + renderInlineMarkdown(lines[i].trim().replace(/^(?:\d+\.\s+|\d+[)）、]\s*)/, ""), opts) + "</li>");
+          i++;
+        }
+        html.push('<ol class="tool-md-list">' + olItems.join("") + "</ol>");
+        continue;
+      }
+      var para = [];
+      while (i < lines.length) {
+        var cur = lines[i].trim();
+        if (!cur || /^```/.test(cur) || /^(#{1,6})\s+/.test(cur) || /^(?:---+|\*\*\*+|___+)$/.test(cur) || /^&gt;\s?/.test(cur) || /^[-*•]\s+/.test(cur) || /^(?:\d+\.\s+|\d+[)）、]\s*)/.test(cur) || (cur.charAt(0) === "|" && cur.indexOf("|", 1) !== -1)) break;
+        para.push(renderInlineMarkdown(cur, opts));
+        i++;
+      }
+      html.push('<p class="tool-md-p">' + para.join("<br>") + "</p>");
+    }
+    return html.join("");
+  }
+  function stripMarkdown(text) {
+    return String(text == null ? "" : text)
+      .replace(/\r\n?/g, "\n")
+      .replace(/^```[^\n]*$/gm, "")
+      .replace(/^#{1,6}\s+/gm, "")
+      .replace(/^>\s?/gm, "")
+      .replace(/\[([^\]\n]+)\]\([^)\s]+\)/g, "$1")
+      .replace(/\*\*([^*\n]+?)\*\*/g, "$1")
+      .replace(/__([^_\n]+?)__/g, "$1")
+      .replace(/~~([^~\n]+?)~~/g, "$1")
+      .replace(/`([^`\n]+)`/g, "$1")
+      .replace(/(^|[^*\\])\*([^*\n]+?)\*(?!\*)/g, "$1$2")
+      .trim();
+  }
+  window.XYVCToolUI = { message: function (text) { window.XYVCToolSession.notice(text, /已复制|已保存|已获得|已完成/.test(text) ? "info" : "error"); }, register: register, update: schedule, visible: visible, error: function (text, el) { window.XYVCToolSession.notice(text, "error"); if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } }, renderMarkdown: renderMarkdown, stripMarkdown: stripMarkdown };
 })();

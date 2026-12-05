@@ -56,7 +56,7 @@
               "name": "如何评估一个创业想法是否靠谱？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "可以从五个维度评估：痛点真实度（用户痛点是否经过真实验证）、初始突破口（能否快速触达第一批用户）、快速验证力（能否低成本跑出验证闭环）、团队-赛道匹配（团队背景是否适合做这件事）、演进空间（能否从校园走向更大市场）。基于殷建松《从零到英雄》方法论。综合评分越高，想法越值得投入。"
+                "text": "可以从五个维度评估：痛点真实度（用户痛点是否经过真实验证）、初始突破口（能否快速触达第一批用户）、快速验证力（能否低成本跑出验证闭环）、团队-赛道匹配（团队背景是否适合做这件事）、演进空间（能否从校园走向更大市场）。基于殷建松《从零到英雄》方法论。分数反映当前填写材料在五个维度上的自检结果，投入决定应结合客户行为和后续验证。"
               }
             },
             {
@@ -459,6 +459,77 @@
       .btn-row .btn-gold,
       .btn-row .btn-primary {
         margin-top: 0;
+      }
+
+      /* ── Priority Action Card (Top of Result) ── */
+      .priority-card {
+        background: #fffbeb;
+        border: 1.5px solid #f59e0b;
+        border-left: 5px solid #d97706;
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        margin: 0 0 16px;
+        box-shadow: var(--shadow-sm);
+      }
+      .priority-card__eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        color: #b45309;
+        letter-spacing: 0.03em;
+        margin-bottom: 8px;
+      }
+      .priority-card__gap {
+        background: #ffffff;
+        border: 1px solid #fde68a;
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .priority-card__label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #92400e;
+        margin-bottom: 4px;
+      }
+      .priority-card__text {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: var(--navy);
+      }
+      .priority-card__action {
+        background: #ffffff;
+        border: 1px solid #bfdbfe;
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .priority-card__action-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1e40af;
+        margin-bottom: 4px;
+      }
+      .priority-card__copy {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        border: none;
+        border-radius: var(--radius-sm);
+        background: #1d4ed8;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .priority-card__copy:hover {
+        background: #1e40af;
+      }
+      .priority-card__note {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #78350f;
+        line-height: 1.55;
       }
 
       /* ── Results ── */
@@ -1117,6 +1188,28 @@
         <!-- Score badge -->
         <div id="scoreSection" style="display: none">
           <h1 class="print-title">学生创业自检 · 结果报告 — 校园VC</h1>
+          <div class="priority-card" id="priorityActionCard" style="display: none">
+            <div class="priority-card__eyebrow">🎯 先核实最薄弱假设 · 本周第一步</div>
+            <div class="priority-card__gap">
+              <div class="priority-card__label" id="priorityGapLabel">最需要补证据的维度</div>
+              <div class="priority-card__text" id="priorityGapText"></div>
+            </div>
+            <div class="priority-card__action">
+              <div class="priority-card__action-title" id="priorityActionTitle"></div>
+              <div class="priority-card__text" id="priorityActionBrief"></div>
+            </div>
+            <button
+              type="button"
+              class="priority-card__copy"
+              id="btnCopyNextAction"
+              onclick="window.copyNextAction()"
+            >
+              📋 复制本周验证任务卡
+            </button>
+            <p class="priority-card__note">
+              下方分数只反映当前填写材料，别刷高分——先找真实用户做完这一步验证，再回来更新判断。
+            </p>
+          </div>
           <div class="score-badge">
             <div class="score-circle score-pop" id="scoreCircle">
               <div class="score-number" id="scoreNum">0</div>
@@ -1309,6 +1402,7 @@
 
         let S = createInitialState();
         let rateGenerating = false;
+        let currentNextActionTask = "";
 
         function clone(obj) {
           return JSON.parse(JSON.stringify(obj));
@@ -1409,51 +1503,14 @@
         }
 
         function renderMd(text) {
-          if (!text) return "";
-          let t = text
+          if (window.XYVCToolUI && window.XYVCToolUI.renderMarkdown) {
+            return window.XYVCToolUI.renderMarkdown(text);
+          }
+          return String(text || "")
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-          t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-          t = t.replace(
-            /^### (.+)$/gm,
-            '<h4 style="font-size:14px;font-weight:600;margin:12px 0 4px;color:#1e293b">$1</h4>',
-          );
-          t = t.replace(
-            /^## (.+)$/gm,
-            '<h3 style="font-size:15px;font-weight:700;margin:14px 0 5px;color:#1e293b">$1</h3>',
-          );
-          t = t.replace(
-            /^# (.+)$/gm,
-            '<h3 style="font-size:15px;font-weight:700;margin:14px 0 5px;color:#1e293b">$1</h3>',
-          );
-          t = t.replace(
-            /^---+$/gm,
-            '<hr style="border:none;border-top:1px solid #e5e7eb;margin:10px 0">',
-          );
-          t = t.replace(/^[*-] (.+)$/gm, '<li style="margin:3px 0">$1</li>');
-          t = t.replace(
-            /^(\d+)\.\s+(.+)$/gm,
-            '<li style="margin:3px 0">$2</li>',
-          );
-          t = t.replace(
-            /((?:<li[^>]*>[^\n]*<\/li>\n?)+)/g,
-            '<ul style="padding-left:18px;margin:6px 0">$1</ul>',
-          );
-          return t
-            .split(/\n\n+/)
-            .map(function (block) {
-              block = block.trim();
-              if (!block) return "";
-              if (/^<(h[1-6]|ul|ol|hr)/.test(block)) return block;
-              return (
-                '<p style="margin:0 0 10px">' +
-                block.replace(/\n/g, "<br>") +
-                "</p>"
-              );
-            })
-            .filter(Boolean)
-            .join("");
+            .replace(/>/g, "&gt;")
+            .replace(/\n/g, "<br>");
         }
 
         function getBarColor(score) {
@@ -2045,6 +2102,75 @@
           }
         }
 
+        function renderPriorityAction(result) {
+          const card = document.getElementById("priorityActionCard");
+          const gapLabel = document.getElementById("priorityGapLabel");
+          const gapText = document.getElementById("priorityGapText");
+          const actionTitle = document.getElementById("priorityActionTitle");
+          const actionBrief = document.getElementById("priorityActionBrief");
+          if (!card || !gapLabel || !gapText || !actionTitle || !actionBrief) return;
+
+          const scores = (result && result.finalDimensionScores) || {};
+          const rationales =
+            (result &&
+              result.reasoningLayer &&
+              result.reasoningLayer.dimensionRationales) ||
+            {};
+          let weakest = DIM_LABELS[0];
+          let weakestScore = Infinity;
+          for (let i = 0; i < DIM_LABELS.length; i++) {
+            const dim = DIM_LABELS[i];
+            const score = Number(scores[dim.key]);
+            if (Number.isFinite(score) && score < weakestScore) {
+              weakestScore = score;
+              weakest = dim;
+            }
+          }
+          const primaryAction =
+            (Array.isArray(result && result.actions) && result.actions[0]) ||
+            (Array.isArray(result && result.manualChecklist) &&
+              result.manualChecklist[0]) ||
+            null;
+
+          if (!Number.isFinite(weakestScore) && !primaryAction) {
+            card.style.display = "none";
+            currentNextActionTask = "";
+            return;
+          }
+
+          const gapHeading = Number.isFinite(weakestScore)
+            ? "当前最缺证据：" + weakest.label + "（" + weakestScore + "/10）"
+            : "当前最需要优先验证的假设";
+          const gapDesc =
+            rationales[weakest.key] ||
+            (Array.isArray(result && result.reasoningLayer && result.reasoningLayer.risks) &&
+              result.reasoningLayer.risks[0]) ||
+            "这一项目前还停留在想法判断，先拿真实用户的一手反应验证再继续投入。";
+          const stepTitle =
+            (primaryAction && primaryAction.title) ||
+            "本周先约 3-5 位真实目标用户做一次 15 分钟访谈";
+          const stepBrief =
+            (primaryAction && primaryAction.brief) ||
+            "不要推销点子，直接问对方最近一次遇到这个问题时怎么解决、花了多少时间或钱，把原话记下来再决定下一步。";
+
+          gapLabel.textContent = gapHeading;
+          gapText.textContent = gapDesc;
+          actionTitle.textContent = "本周第一步：" + stepTitle;
+          actionBrief.textContent = stepBrief;
+          card.style.display = "block";
+
+          const ideaLine = String(getDraft().product || "").trim().slice(0, 60);
+          currentNextActionTask = [
+            "本周创业验证任务卡（校园VC 学生创业自检）",
+            ideaLine ? "想法：" + ideaLine : "",
+            "最待验证短板：" + gapHeading + " — " + gapDesc,
+            "本周验证动作：" + stepTitle + "（" + stepBrief + "）",
+            "回填记录：日期 / 接触对象 / 实际观察或原话 / 下一步决定（继续・调整・暂停）",
+          ]
+            .filter(Boolean)
+            .join("\n");
+        }
+
         function renderResult(result) {
           const loadingWrap = document.getElementById("loadingWrap");
           const scoreSection = document.getElementById("scoreSection");
@@ -2053,6 +2179,8 @@
 
           if (loadingWrap) loadingWrap.style.display = "none";
           if (scoreSection) scoreSection.style.display = "block";
+
+          renderPriorityAction(result);
 
           renderScoreBars(
             result.finalDimensionScores || {},
@@ -2187,6 +2315,9 @@
           scheduleLoadingPhases(loadingText);
           if (loadingWrap) loadingWrap.style.display = "block";
           if (scoreSection) scoreSection.style.display = "none";
+          const priorityCard = document.getElementById("priorityActionCard");
+          if (priorityCard) priorityCard.style.display = "none";
+          currentNextActionTask = "";
           if (aiBody) aiBody.innerHTML = "";
           if (dimBars) dimBars.innerHTML = "";
           if (scoreNum) scoreNum.textContent = "-";
@@ -2309,9 +2440,25 @@
               ? "━━━━━━━━━━━━━━━━\n本周优先动作\n" + actions + "\n"
               : "") +
             "━━━━━━━━━━━━━━━━\n" +
-            "来给你的想法打分：xiaoyuanvc.com/resources/rate-your-idea.html"
+            "来给你的想法自检：xiaoyuanvc.com/resources/rate-your-idea"
           );
         }
+
+        window.copyNextAction = function () {
+          if (!currentNextActionTask) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(currentNextActionTask)
+              .then(function () {
+                showToast("已复制本周验证任务卡");
+              })
+              .catch(function () {
+                fallbackCopy(currentNextActionTask);
+              });
+          } else {
+            fallbackCopy(currentNextActionTask);
+          }
+        };
 
         window.copyReport = function () {
           if (!S.result) return;

@@ -2015,8 +2015,10 @@
               S.selectedKeywords.length;
             if (S.phase3AI) {
               document.getElementById("aiCard3confirm").style.display = "block";
-              document.getElementById("aiBody3confirm").textContent =
-                S.phase3AI;
+              renderAiBody(
+                document.getElementById("aiBody3confirm"),
+                S.phase3AI,
+              );
             }
             if (S.valueStatements.length > 0) {
               document.getElementById("aiValueStmtCard").style.display =
@@ -2415,6 +2417,34 @@
           } catch (e) {}
         }
 
+        function escHtml(str) {
+          return String(str == null ? "" : str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function stripMd(text) {
+          if (window.XYVCToolUI && window.XYVCToolUI.stripMarkdown) {
+            return window.XYVCToolUI.stripMarkdown(text);
+          }
+          return String(text == null ? "" : text)
+            .replace(/\*\*([^*\n]+?)\*\*/g, "$1")
+            .replace(/`([^`\n]+)`/g, "$1")
+            .replace(/^#{1,6}\s+/gm, "")
+            .trim();
+        }
+
+        function renderAiBody(bodyEl, text) {
+          if (!bodyEl) return;
+          if (window.XYVCToolUI && window.XYVCToolUI.renderMarkdown) {
+            bodyEl.innerHTML = window.XYVCToolUI.renderMarkdown(text);
+          } else {
+            bodyEl.textContent = text;
+          }
+        }
+
         async function readAIResponse(
           res,
           bodyEl,
@@ -2434,7 +2464,7 @@
             if (!canContinue()) return "";
             var text =
               (((json || {}).choices || [])[0] || {}).message?.content || "";
-            bodyEl.textContent = text;
+            renderAiBody(bodyEl, text);
             return text;
           }
 
@@ -2465,7 +2495,7 @@
                   JSON.parse(line.slice(6)).choices?.[0]?.delta?.content || "";
                 if (!delta) continue;
                 full += delta;
-                bodyEl.textContent = full;
+                renderAiBody(bodyEl, full);
               } catch (e) {
                 /* ignore parse errors */
               }
@@ -2706,6 +2736,14 @@
         function renderPhase2() {
           document.getElementById("experienceInput").value = S.experience;
           updateExpChar();
+          if (S.phase2AI) {
+            var card2 = document.getElementById("aiCard2");
+            var body2 = document.getElementById("aiBody2");
+            if (card2 && body2) {
+              card2.style.display = "block";
+              renderAiBody(body2, S.phase2AI);
+            }
+          }
         }
 
         window.onExperienceInput = function () {
@@ -2966,8 +3004,9 @@
         // Phase 4 parsing and rendering
         // ══════════════════════════════════════════════
         function parseCandidates(raw) {
+          var normalized = stripMd(raw);
           var results = [];
-          var candidateSection = raw.split("【验证行动】")[0];
+          var candidateSection = normalized.split("【验证行动】")[0];
           var blocks = candidateSection
             .split(/【候选[一二三]】/)
             .filter(function (b) {
@@ -2975,25 +3014,25 @@
             });
           for (var bi = 0; bi < blocks.length; bi++) {
             var block = blocks[bi];
-            var titleMatch = block.match(/标题：(.+)/);
-            var whyMatch = block.match(/为什么适合你：([\s\S]+?)(?=第一步|$)/);
-            var stepMatch = block.match(/第一步可以做：(.+)/);
+            var titleMatch = block.match(/标题\s*[:：]\s*(.+)/);
+            var whyMatch = block.match(/为什么适合你\s*[:：]\s*([\s\S]+?)(?=第一步|$)/);
+            var stepMatch = block.match(/第一步可以做\s*[:：]\s*(.+)/);
             if (titleMatch) {
               results.push({
-                title: titleMatch[1].trim(),
-                why: whyMatch ? whyMatch[1].trim() : "",
-                step: stepMatch ? stepMatch[1].trim() : "",
+                title: stripMd(titleMatch[1]),
+                why: whyMatch ? stripMd(whyMatch[1]) : "",
+                step: stepMatch ? stripMd(stepMatch[1]) : "",
               });
             }
           }
-          var monoSection = raw.split("【验证行动】")[1] || "";
-          var lowMatch = monoSection.match(/今天就能做[^：]*：(.+)/);
-          var midMatch = monoSection.match(/本周可以尝试[^：]*：(.+)/);
-          var highMatch = monoSection.match(/这个月可以探索[^：]*：(.+)/);
+          var monoSection = normalized.split("【验证行动】")[1] || "";
+          var lowMatch = monoSection.match(/今天就能做[^：:]*[:：]\s*(.+)/);
+          var midMatch = monoSection.match(/本周可以尝试[^：:]*[:：]\s*(.+)/);
+          var highMatch = monoSection.match(/这个月可以探索[^：:]*[:：]\s*(.+)/);
           S.monetization = {
-            low: lowMatch ? lowMatch[1].trim() : "",
-            mid: midMatch ? midMatch[1].trim() : "",
-            high: highMatch ? highMatch[1].trim() : "",
+            low: lowMatch ? stripMd(lowMatch[1]) : "",
+            mid: midMatch ? stripMd(midMatch[1]) : "",
+            high: highMatch ? stripMd(highMatch[1]) : "",
           };
           return results;
         }
@@ -3063,13 +3102,13 @@
                 i +
                 ')">' +
                 '<div class="rc-title">' +
-                c.title +
+                escHtml(c.title) +
                 "</div>" +
                 '<div class="rc-why">' +
-                c.why +
+                escHtml(c.why) +
                 "</div>" +
                 '<div class="rc-step">' +
-                c.step +
+                escHtml(c.step) +
                 "</div>" +
                 "</div>"
               );

@@ -387,86 +387,169 @@ function buildHeuristicLayer(snapshot) {
 }
 
 function buildReasoningMessages(snapshot, mode) {
-  const styleInstruction =
-    mode === "roast"
-      ? "你是犀利但专业的早期 VC。你可以尖锐，但不能让风格影响评分。"
-      : "你是温和但诚实的创业导师。你可以鼓励，但不能让风格影响评分。";
+  const isRoast = mode === "roast";
+  const styleInstruction = isRoast
+    ? [
+        "你是毒舌、挑剔、只认一手证据的早期 VC 合伙人（毒舌 VC 模式）。",
+        "表达风格：用短句、反问和一针见血的商业判断直接戳穿自我感动、泛化人群、“以后再收费”等常见幻想；语言必须鲜明犀利、带点辣味，读起来像真实投资人当面拷问。",
+        "边界要求：只批评项目假设与证据缺口，不搞人身攻击；且绝对不能因为嘴毒就压低评分，评分必须严格按客观证据打分。",
+      ].join("\n")
+    : [
+        "你是温和、诚实、善于带大学生迈出第一步的创业导师（温柔导师模式）。",
+        "表达风格：先肯定学生已经想对或做对的一步，再用商量、引导、陪跑的口吻指出证据缺口和本周可落地的验证做法；语气温润有耐心，像面对面辅导。",
+        "边界要求：鼓励不等于放水，不能因为温和就拔高评分，评分必须严格按客观证据打分。",
+      ].join("\n");
+
+  const anchorExamples = isRoast
+    ? {
+        high: {
+          dimensionScores: {
+            problem: 9,
+            wedge: 8,
+            mvp: 8,
+            team: 8,
+            growth: 8,
+          },
+          dimensionRationales: {
+            problem: "难得不是拍脑袋，做过多轮访谈，痛点总算有真实样本托底。",
+            wedge: "切口够窄，直接从校园社群起量，比泛泛喊“服务全大学生”清醒得多。",
+            mvp: "本周动作具体、成本低，至少知道先拿小实验试水温。",
+            team: "团队履历和这摊事对得上，不是纯外行硬凑。",
+            growth: "先吃透校园再往外扩，逻辑站得住，但别高兴太早。",
+          },
+          overallSummary:
+            "总算看到一个带证据来的项目，不是空转概念。现在最大的坑只有一个：别人夸好不等于肯掏钱，先拿真付费说话。",
+          strengths: ["有一手访谈托底，不是纯想象", "切入口够聚焦，能立刻触达"],
+          risks: ["口头好评不等于付费意愿，还没过收钱这一关"],
+          sectorLabel: "校园工具",
+        },
+        mid: {
+          dimensionScores: {
+            problem: 6,
+            wedge: 5,
+            mvp: 4,
+            team: 5,
+            growth: 6,
+          },
+          dimensionRationales: {
+            problem: "直觉听起来顺耳，但目前零访谈记录，痛点还停留在你自己的想象里。",
+            wedge: "目标人群写得太泛，谁都想服务的结果通常是谁都打不动。",
+            mvp: "连本周找谁测、看什么指标都没写清，这不是验证计划，是口号。",
+            team: "有一点沾边能力，但最缺能把第一批用户拉进来的人。",
+            growth: "故事听着有空间，可第一步都还没跑通，谈扩张太早。",
+          },
+          overallSummary:
+            "方向不算离谱，但现在只是一份自我感动的 PPT 概念。别再打磨功能脑洞了，这周先找到 5 个具体的人验证他们到底愿不愿意用。",
+          strengths: ["选题切中常见校园场景，有验证价值"],
+          risks: ["验证动作空泛，没有时间点和样本", "人群太宽，第一单不知道从哪来"],
+          sectorLabel: "教育",
+        },
+        low: {
+          dimensionScores: {
+            problem: 3,
+            wedge: 3,
+            mvp: 2,
+            team: 3,
+            growth: 4,
+          },
+          dimensionRationales: {
+            problem: "没有一个真实用户原话支撑，典型的“我觉得大家需要”。",
+            wedge: "第一批种子用户是谁都说不清，上线了也只能发给自己朋友圈看。",
+            mvp: "既没做原型也没写测试动作，准备靠空想跑赢市场吗？",
+            team: "团队背景和赛道要求几乎脱节，真干起来到处是短板。",
+            growth: "“以后再收费”“做大做强”不是商业模式，是许愿单。",
+          },
+          overallSummary:
+            "现在写一行代码都是浪费时间。痛点、人群、收费全靠猜，赶紧合上电脑，先去问 5 个目标用户他们现在怎么花时间花钱解决这事。",
+          strengths: ["有动手想试一试的意愿"],
+          risks: ["零真实需求证据，高概率伪需求", "缺乏可执行的本周验证动作"],
+          sectorLabel: "泛工具",
+        },
+      }
+    : {
+        high: {
+          dimensionScores: {
+            problem: 9,
+            wedge: 8,
+            mvp: 8,
+            team: 8,
+            growth: 8,
+          },
+          dimensionRationales: {
+            problem: "你已经做过多轮真实访谈，说明痛点不是主观臆测，起步非常扎实。",
+            wedge: "第一批用户画像很清晰，先从校园社群切入，冷启动阻力会小很多。",
+            mvp: "本周内的验证动作具体、投入可控，能很快拿到真实反馈。",
+            team: "团队技能和这个方向很贴合，具备把第一版做出来的底气。",
+            growth: "先在校园跑通再逐步外扩的节奏很稳健，后续有演进空间。",
+          },
+          overallSummary:
+            "你已经跨过了“只停留在想法”的阶段，底子很扎实。接下来最关键的一步，是顺着现有种子用户继续验证他们是否愿意持续使用或付费。",
+          strengths: ["真实需求信号强，访谈功课扎实", "起步切入口清楚，容易落地"],
+          risks: ["仍需进一步验证规模化后的付费意愿"],
+          sectorLabel: "校园工具",
+        },
+        mid: {
+          dimensionScores: {
+            problem: 6,
+            wedge: 5,
+            mvp: 4,
+            team: 5,
+            growth: 6,
+          },
+          dimensionRationales: {
+            problem: "你捕捉到的场景很有生活观察感，但还缺几份真实用户的访谈原话来佐证。",
+            wedge: "目标用户目前还偏宽泛，建议先缩到一个你本周就能联系到的小人群。",
+            mvp: "你已经有了尝试的想法，如果把验证拆成“这周找谁、问什么”，推进会顺很多。",
+            team: "团队已有部分相关积累，后续可以留意补齐最缺的一块执行能力。",
+            growth: "这个方向长期有想象力，先把第一批种子用户服务好，路会越走越清。",
+          },
+          overallSummary:
+            "能想到这个方向已经是很不错的起点，只是现在还偏概念。建议先别急着把产品做全，这周先挑一小群目标同学聊完需求，你的判断会立刻清晰很多。",
+          strengths: ["选题贴近校园观察，有继续深挖的价值"],
+          risks: ["验证动作还不够具体，容易停在讨论阶段", "起步人群偏泛，建议先收窄"],
+          sectorLabel: "教育",
+        },
+        low: {
+          dimensionScores: {
+            problem: 3,
+            wedge: 3,
+            mvp: 2,
+            team: 3,
+            growth: 4,
+          },
+          dimensionRationales: {
+            problem: "目前的描述还偏个人直觉，需要通过真实访谈确认别人是不是也同样困扰。",
+            wedge: "第一批用户还比较模糊，先试着写下 5 个你身边可能遇到这问题的人。",
+            mvp: "目前还没有可落地的本周验证动作，先从一次简单的聊天或表单测试开始就好。",
+            team: "现有背景和项目要求之间还有距离，可以先从小范围试错中边做边补。",
+            growth: "盈利和扩展路径还待验证，先把第一个小需求跑通再看放大空间。",
+          },
+          overallSummary:
+            "有创业好奇心是很好的开始，只是现在还缺一手证据支撑，先别急着投入大量时间做产品。这周先回到问题本身，找 5 位同学聊聊他们真实的做法，会帮你少走很多弯路。",
+          strengths: ["有个人兴趣和主动探索的意愿"],
+          risks: ["真实需求证据还不足", "缺少具体的本周起步验证动作"],
+          sectorLabel: "泛工具",
+        },
+      };
 
   const systemPrompt = [
     styleInstruction,
     "你在做学生创业自检的 AI 专家评分层。",
     "任务要求：",
-    "1. 评分只针对项目本身，不受说话风格影响。",
+    "1. 评分只针对项目本身与输入证据，不受说话风格影响。",
     "2. 五个维度都要打 1-10 分，1-3 表示基础极弱，4-6 表示方向存在明显缺口，7-8 表示有验证基础，9-10 仅给证据极强的项目。",
     "3. 输出必须是 JSON 对象，字段结构严格对齐示例。",
-    "4. 解释必须具体，指出证据与缺口，避免空话。",
+    "4. `dimensionRationales` 和 `overallSummary` 必须鲜明体现当前模式风格，并具体指出输入中的证据与缺口，避免套话。",
     "5. `sectorLabel` 用 2-8 个汉字概括赛道。",
   ].join("\n");
 
   const userPrompt = [
     "评分锚点示例（优）:",
-    JSON.stringify({
-      dimensionScores: {
-        problem: 9,
-        wedge: 8,
-        mvp: 8,
-        team: 8,
-        growth: 8,
-      },
-      dimensionRationales: {
-        problem: "已经做过多轮用户访谈，痛点不是主观臆测。",
-        wedge: "第一批用户清晰，可直接从校园社群切入。",
-        mvp: "本周内可执行的验证动作明确，成本可控。",
-        team: "团队技能和赛道要求基本匹配。",
-        growth: "先校园后校外的扩展路径合理。",
-      },
-      overallSummary: "方向成立，但仍需继续验证付费意愿。",
-      strengths: ["真实需求信号强", "切入口清楚"],
-      risks: ["仍需验证规模化付费"],
-      sectorLabel: "校园工具",
-    }),
+    JSON.stringify(anchorExamples.high),
     "评分锚点示例（中）:",
-    JSON.stringify({
-      dimensionScores: {
-        problem: 6,
-        wedge: 5,
-        mvp: 4,
-        team: 5,
-        growth: 6,
-      },
-      dimensionRationales: {
-        problem: "痛点描述有一定直觉，但真实用户证据不足。",
-        wedge: "目标用户比较泛，第一批人群还不够聚焦。",
-        mvp: "有尝试想法，但验证计划不够具体。",
-        team: "团队有部分相关能力，但关键能力还缺。",
-        growth: "长期空间存在，但早期路径还模糊。",
-      },
-      overallSummary: "方向不差，但目前更像概念，不像能马上验证的项目。",
-      strengths: ["题目有想象空间"],
-      risks: ["验证动作不具体", "起步人群不聚焦"],
-      sectorLabel: "教育",
-    }),
+    JSON.stringify(anchorExamples.mid),
     "评分锚点示例（差）:",
-    JSON.stringify({
-      dimensionScores: {
-        problem: 3,
-        wedge: 3,
-        mvp: 2,
-        team: 3,
-        growth: 4,
-      },
-      dimensionRationales: {
-        problem: "更像创始人的主观想象，没有真实需求证据。",
-        wedge: "第一批用户是谁并不清楚。",
-        mvp: "没有明确验证计划，也没有可快速试错的方案。",
-        team: "团队优势与项目要求几乎没有对应。",
-        growth: "扩展空间停留在空泛想象。",
-      },
-      overallSummary: "现在不应该急着做产品，先回到问题验证。",
-      strengths: ["有个人兴趣驱动"],
-      risks: ["需求证据缺失", "执行路径空白"],
-      sectorLabel: "泛工具",
-    }),
+    JSON.stringify(anchorExamples.low),
     "必须输出的 JSON 结构示例：",
     JSON.stringify(REASONING_SCHEMA_EXAMPLE),
     "当前项目输入：",
@@ -1103,6 +1186,7 @@ module.exports = {
   buildHeuristicLayer,
   buildInputSnapshot,
   buildManualChecklist,
+  buildReasoningMessages,
   calculateInputSimilarity,
   combineDimensionScores,
   alignReasoningScoresToFinal,
