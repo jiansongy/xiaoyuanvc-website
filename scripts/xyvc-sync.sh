@@ -148,6 +148,12 @@ apply_www_redirects() {
     location = /resources/ai-employee-interview-guide { return 301 /resources/; }
     location = /resources/ai-employee-interview-guide.html { return 301 /resources/; }
     location = /resources/china-hackathon-calendar { return 301 /resources/china-hackathon-statistics; }
+    location = /learn                              { return 301 /learn/digital-startup/$is_args$args; }
+    location = /learn/                             { return 301 /learn/digital-startup/$is_args$args; }
+    location = /css/camp-3                         { return 301 /student#css; }
+    location = /css/camp-3/                        { return 301 /student#css; }
+    location = /teacher/workshop                   { return 301 /teacher$is_args$args; }
+    location = /teacher/workshop.html              { return 301 /teacher$is_args$args; }
 NGINX
   then
     echo "[nginx-redirects] WARN: 无法写入 $WWW_REDIRECTS_CONF，跳过重定向。" >&2
@@ -279,6 +285,9 @@ verify_redirect_nonfatal "/resources/ai-ready-check"
 verify_redirect_nonfatal "/resources.html"
 verify_redirect_nonfatal "/resources/ai-employee-interview-guide"
 verify_redirect_nonfatal "/resources/china-hackathon-calendar"
+verify_redirect_nonfatal "/learn/"
+verify_redirect_nonfatal "/css/camp-3"
+verify_redirect_nonfatal "/teacher/workshop"
 
 missing_path="/deployment-smoke-missing-${GITHUB_SHA}"
 missing_status="$("${origin[@]}" --output /dev/null --write-out '%{http_code}' "https://www.xiaoyuanvc.com$missing_path")"
