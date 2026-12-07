@@ -269,6 +269,34 @@ if (!existsSync(join(root, "dist/index.html"))) {
       }
     }
   });
+
+  check("构建产物全站页面均包含 Microsoft Clarity 与对应 CSP 放行", () => {
+    const headers = read("_headers");
+    assert.match(headers, /script-src[^;]*https:\/\/\*\.clarity\.ms/);
+    assert.match(headers, /connect-src[^;]*https:\/\/\*\.clarity\.ms/);
+    assert.match(headers, /connect-src[^;]*https:\/\/c\.bing\.com/);
+
+    let checkedPages = 0;
+    for (const file of listHtml(join(root, "dist"))) {
+      const html = readFileSync(file, "utf8");
+      if (/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) continue;
+      const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+      assert.ok(headMatch, `${file}: 缺少 <head>`);
+      assert.ok(
+        headMatch[1].includes("https://www.clarity.ms/tag/") && headMatch[1].includes("zpc1cxkeni"),
+        `${file}: <head> 缺少 Microsoft Clarity 脚本 (zpc1cxkeni)`,
+      );
+      const metaCsp = headMatch[1].match(/<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*>/i)?.[0];
+      if (metaCsp) {
+        assert.match(metaCsp, /script-src[^;"]*https:\/\/\*\.clarity\.ms/, `${file}: meta CSP script-src 未放行 clarity.ms`);
+        assert.match(metaCsp, /connect-src[^;"]*https:\/\/\*\.clarity\.ms/, `${file}: meta CSP connect-src 未放行 clarity.ms`);
+        assert.match(metaCsp, /connect-src[^;"]*https:\/\/c\.bing\.com/, `${file}: meta CSP connect-src 未放行 c.bing.com`);
+      }
+      checkedPages += 1;
+    }
+    assert.ok(checkedPages >= 50, `预期检查至少 50 个页面，实际 ${checkedPages} 个`);
+    console.log(`INFO verified Microsoft Clarity on ${checkedPages} built HTML pages`);
+  });
 }
 
 if (failures.length) {
