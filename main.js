@@ -7,8 +7,20 @@
   "use strict";
 
   function initAnalytics() {
+    var PROD_HOSTS = {
+      "xiaoyuanvc.com": true,
+      "www.xiaoyuanvc.com": true,
+    };
+    if (!PROD_HOSTS[window.location.hostname]) return;
     if (typeof window.gtag === "function") return;
-    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)) return;
+
+    // Ensure gtag/js is loaded on pages that rely on main.js (e.g. student/teacher/resources)
+    if (!document.querySelector('script[src*="googletagmanager.com/gtag/js?id=G-LP5EB2HW33"]')) {
+      var gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-LP5EB2HW33";
+      document.head.appendChild(gaScript);
+    }
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() {

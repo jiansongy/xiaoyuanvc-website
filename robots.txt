@@ -35,7 +35,7 @@ User-agent: Applebot-Extended
 Disallow: /
 
 User-agent: Bytespider
-Disallow: /
+Allow: /
 
 User-agent: cohere-ai
 Disallow: /
