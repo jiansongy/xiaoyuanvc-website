@@ -11,6 +11,7 @@ import sys
 from urllib.parse import quote, urlsplit
 
 LIMIT = 512 * 1024 * 1024
+CHUNK_SIZE = 512 * 1024
 
 
 def digest(path):
@@ -51,15 +52,49 @@ def entries(manifest, sha):
     return files
 
 
-def download(url, destination, max_size):
-    result = subprocess.run(['curl', '-q', '--noproxy', '*', '--fail', '--silent', '--show-error',
-                             '--proto', '=https', '--connect-timeout', '15', '--max-time', '150',
-                             '--retry', '1', '--retry-delay', '3', '--retry-max-time', '310',
-                             '--max-filesize', str(max(1, max_size)),
-                             '--output', str(destination), url],
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=320)
+def _curl(url, destination, max_size, byte_range=None):
+    command = ['curl', '-q', '--noproxy', '*', '--fail', '--silent', '--show-error',
+               '--proto', '=https', '--http1.1', '--connect-timeout', '15',
+               '--speed-limit', '4096', '--speed-time', '20', '--max-time', '60',
+               '--retry', '2', '--retry-delay', '2', '--retry-max-time', '180',
+               '--max-filesize', str(max(1, max_size))]
+    if byte_range is not None:
+        command.extend(['--range', byte_range])
+    command.extend(['--output', str(destination), url])
+    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=190)
     if result.returncode:
-        raise RuntimeError('Relay file download failed: curl status=' + str(result.returncode))
+        detail = result.stderr.decode('utf-8', 'replace').strip()
+        label = urlsplit(url).path.rsplit('/', 1)[-1] or url
+        suffix = (' (' + detail + ')') if detail else ''
+        raise RuntimeError('Relay file download failed: curl status={} file={}{}'.format(
+            result.returncode, label, suffix))
+
+
+def download(url, destination, max_size, exact_size=None):
+    if exact_size is not None and exact_size > CHUNK_SIZE:
+        part = Path(str(destination) + '.part')
+        try:
+            with destination.open('wb') as output:
+                for start in range(0, exact_size, CHUNK_SIZE):
+                    end = min(start + CHUNK_SIZE, exact_size) - 1
+                    expected = end - start + 1
+                    _curl(url, part, max_size, '{}-{}'.format(start, end))
+                    got = part.stat().st_size
+                    if start == 0 and got == exact_size:
+                        output.close()
+                        shutil.move(str(part), str(destination))
+                        return
+                    if got != expected:
+                        raise ValueError('Unexpected chunk size for {}: got {} expected {}'.format(
+                            destination.name, got, expected))
+                    with part.open('rb') as source:
+                        shutil.copyfileobj(source, output)
+                    part.unlink()
+        finally:
+            if part.exists():
+                part.unlink()
+    else:
+        _curl(url, destination, max_size)
     if destination.stat().st_size > max_size:
         raise ValueError('File exceeds expected size')
 
@@ -84,12 +119,16 @@ def assemble(manifest, sha, live, destination, base_url, fetch=download):
 
     def receive(entry):
         path = destination / entry['path']
-        fetch(base_url.rstrip('/') + '/files/' + quote(entry['path'], safe='/'), path, entry['size'])
+        file_url = base_url.rstrip('/') + '/files/' + quote(entry['path'], safe='/')
+        if fetch is download:
+            download(file_url, path, entry['size'], exact_size=entry['size'])
+        else:
+            fetch(file_url, path, entry['size'])
         if path.stat().st_size != entry['size'] or digest(path) != entry['sha256']:
             raise ValueError('Downloaded file digest mismatch: ' + entry['path'])
         path.chmod(0o644)
 
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         list(pool.map(receive, changed))
     print('VERIFIED-FILES reused={} downloaded={} bytes={}'.format(
         reused, len(changed), sum(item['size'] for item in changed)))

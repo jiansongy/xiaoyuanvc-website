@@ -147,6 +147,23 @@ class RelayTests(unittest.TestCase):
             self.assertEqual((root / 'published/files/index.html').read_bytes(), b'page')
             self.assertFalse((root / 'published/files/.xyvc-manifest.json').exists())
 
+    def test_large_file_downloads_in_range_chunks_and_reports_stderr(self):
+        payload = b'0123456789' * 130000  # 1.3 MB (> 512 KB CHUNK_SIZE)
+        ranges = []
+        def fake_curl(url, destination, max_size, byte_range=None):
+            ranges.append(byte_range)
+            start, end = [int(x) for x in byte_range.split('-')]
+            destination.write_bytes(payload[start:end + 1])
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / 'big.png'
+            with patch.object(files_receiver, '_curl', side_effect=fake_curl):
+                files_receiver.download('https://relay.test/files/big.png', target, len(payload), exact_size=len(payload))
+            self.assertEqual(target.read_bytes(), payload)
+            self.assertEqual(len(ranges), 3)
+            self.assertEqual(ranges[0], '0-524287')
+            self.assertEqual(ranges[-1], '1048576-1299999')
+            self.assertFalse(Path(str(target) + '.part').exists())
+
     def test_workflow_uses_bangkok_and_no_paid_oss_dependency(self):
         workflow = (ROOT / '.github/workflows/deploy-www-origin.yml').read_text()
         self.assertNotIn('XYVC_OSS', workflow)
