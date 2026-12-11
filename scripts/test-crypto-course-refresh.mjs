@@ -79,7 +79,7 @@ for (const chapter of faithfulChapters) {
 
 const expectedIllustrations = [
   ["learn-src/docs/crypto-vc/start/chapter1-overview/index.md", "chapter-1", 11],
-  ["learn-src/docs/crypto-vc/start/chapter2-overview/index.md", "chapter-2", 9],
+  ["learn-src/docs/crypto-vc/start/chapter2-overview/index.md", "chapter-2", 8],
   ["learn-src/docs/crypto-vc/advanced/chapter3-overview/index.md", "chapter-3", 3],
   ["learn-src/docs/crypto-vc/advanced/chapter4-overview/index.md", "chapter-4", 10],
   ["learn-src/docs/crypto-vc/advanced/chapter5-overview/index.md", "chapter-5", 5],
@@ -96,6 +96,13 @@ for (const [file, imageDirectory, expectedCount] of expectedIllustrations) {
     assert.ok(statSync(imagePath).size > 1024, `${imageReference} 图片缺失或文件过小`);
   }
 }
+
+const chapterTwo = read("learn-src/docs/crypto-vc/start/chapter2-overview/index.md");
+assert.doesNotMatch(
+  chapterTwo,
+  /币安交易所的入金|\/images\/crypto-vc\/chapter-2\/03\.webp/,
+  "第二章不得包含已移除的入金小节或操作截图",
+);
 
 assert.doesNotMatch(
   courseSource,
