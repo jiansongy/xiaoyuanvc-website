@@ -272,6 +272,7 @@ jobs:
           }
 
           verify_page "https://www.xiaoyuanvc.com/" "京ICP备2021017602号-1"
+          verify_page "https://www.xiaoyuanvc.com/about" "关于校园VC"
           verify_page "https://www.xiaoyuanvc.com/learn/crypto-vc/" "加密创投教程"
           verify_page "https://www.xiaoyuanvc.com/learn/digital-startup/" "数字创业教程"
 

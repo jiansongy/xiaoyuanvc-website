@@ -188,6 +188,8 @@ apply_www_redirects() {
     location = /resources/ai-employee-interview-guide { return 301 /resources/; }
     location = /resources/ai-employee-interview-guide.html { return 301 /resources/; }
     location = /resources/china-hackathon-calendar { return 301 /resources/china-hackathon-statistics; }
+    # /about 与同名目录共存，内部读取 HTML 以保留统一的对外地址。
+    rewrite ^/about$ /about.html last;
     location = /about/                             { return 301 /about$is_args$args; }
     location = /shuchuangban                       { return 301 /teacher/shuchuangban$is_args$args; }
     location = /digital-startup                    { return 301 /learn/digital-startup/$is_args$args; }
