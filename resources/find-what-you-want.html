@@ -86,23 +86,28 @@
         }
       ]
     </script>
-    <!-- GA4 -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-LP5EB2HW33"
-    ></script>
-    <script src="./tool-session.js"></script>
+<script src="./tool-session.js"></script>
     <script src="./tool-shell.js"></script>
     <script src="./tool-context.js"></script>
+    <!-- GA4 -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+      if (
+        location.hostname === "xiaoyuanvc.com" ||
+        location.hostname === "www.xiaoyuanvc.com"
+      ) {
+        var gaScript = document.createElement("script");
+        gaScript.async = true;
+        gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-LP5EB2HW33";
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag("js", new Date());
+        window.gtag("config", "G-LP5EB2HW33");
       }
-      gtag("js", new Date());
-      gtag("config", "G-LP5EB2HW33");
     </script>
-    <style>
+<style>
       *,
       *::before,
       *::after {
@@ -1048,11 +1053,16 @@
 
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "zpc1cxkeni");
+        if (
+          location.hostname === "xiaoyuanvc.com" ||
+          location.hostname === "www.xiaoyuanvc.com"
+        ) {
+          (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zpc1cxkeni");
+        }
     </script>
   </head>
   <body data-tool="find-what-you-want">

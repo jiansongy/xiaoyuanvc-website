@@ -33,6 +33,8 @@ grep -Fq 'location = /resources/china-hackathon-calendar { return 301 /resources
 grep -Fq 'location = /learn/                             { return 301 /learn/digital-startup/$is_args$args; }' "$SYNC"
 grep -Fq 'location = /css/camp-3                         { return 301 /student#css; }' "$SYNC"
 grep -Fq 'location = /teacher/workshop                   { return 301 /teacher$is_args$args; }' "$SYNC"
+grep -Fq 'if ($request_uri ~ ^/([^?/][^?]*)/index\.html(?:\?.*)?$)' "$SYNC"
+grep -Fq 'if ($request_uri ~ ^/([^?/][^?]*)\.html(?:\?.*)?$)' "$SYNC"
 grep -Fq 'verify_redirect_nonfatal' "$SYNC"
 
 grep -Fq 'scripts/xyvc-sync.sh' "$DEPLOY"

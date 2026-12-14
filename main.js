@@ -7,11 +7,12 @@
   "use strict";
 
   function initAnalytics() {
-    var PROD_HOSTS = {
-      "xiaoyuanvc.com": true,
-      "www.xiaoyuanvc.com": true,
-    };
-    if (!PROD_HOSTS[window.location.hostname]) return;
+    if (
+      window.location.hostname !== "xiaoyuanvc.com" &&
+      window.location.hostname !== "www.xiaoyuanvc.com"
+    ) {
+      return;
+    }
     if (typeof window.gtag === "function") return;
 
     // Ensure gtag/js is loaded on pages that rely on main.js (e.g. student/teacher/resources)

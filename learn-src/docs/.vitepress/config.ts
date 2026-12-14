@@ -48,15 +48,21 @@ export default defineConfig({
     ["meta", { property: "og:site_name", content: "校园VC" }],
     [
       "script",
-      {
-        async: "",
-        src: "https://www.googletagmanager.com/gtag/js?id=G-LP5EB2HW33",
-      },
-    ],
-    [
-      "script",
       {},
-      "if(location.hostname==='xiaoyuanvc.com'||location.hostname==='www.xiaoyuanvc.com'){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LP5EB2HW33');}",
+      [
+        'if (location.hostname === "xiaoyuanvc.com" || location.hostname === "www.xiaoyuanvc.com") {',
+        '  var gaScript = document.createElement("script");',
+        "  gaScript.async = true;",
+        '  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-LP5EB2HW33";',
+        "  document.head.appendChild(gaScript);",
+        "  window.dataLayer = window.dataLayer || [];",
+        "  window.gtag = function () {",
+        "    window.dataLayer.push(arguments);",
+        "  };",
+        '  window.gtag("js", new Date());',
+        '  window.gtag("config", "G-LP5EB2HW33");',
+        "}",
+      ].join("\n"),
     ],
     [
       "script",

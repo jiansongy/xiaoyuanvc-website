@@ -4,6 +4,7 @@ import importlib.util
 import io
 import os
 from pathlib import Path
+import re
 import subprocess
 import tarfile
 import tempfile
@@ -153,6 +154,154 @@ printf 200
                 else:
                     self.assertIn('DONE-SYNC', result.stdout)
                     self.assertEqual((live / '.well-known/deploy-sha.txt').read_text().strip(), SHA)
+
+    def run_apply_redirects(self, root, nginx_dir, work_dir, nginx_t_exit=0, reload_exit=0):
+        source = (ROOT / 'scripts/xyvc-sync.sh').read_text()
+        helper = source[source.index('WWW_REDIRECTS_CONF='):source.index('\necho "[1/6]')]
+        helper = helper.replace('/etc/nginx', str(nginx_dir))
+        bin_dir = root / 'bin'
+        bin_dir.mkdir(exist_ok=True)
+        (bin_dir / 'nginx').write_text(
+            '#!/usr/bin/env bash\n'
+            'if [[ "${1:-}" == "-t" ]]; then exit "${MOCK_NGINX_T_EXIT:-0}"; fi\n'
+            'if [[ "${1:-}" == "-s" && "${2:-}" == "reload" ]]; then exit "${MOCK_RELOAD_EXIT:-0}"; fi\n'
+            'exit 0\n'
+        )
+        (bin_dir / 'nginx').chmod(0o755)
+        (bin_dir / 'systemctl').write_text('#!/usr/bin/env bash\nexit "${MOCK_RELOAD_EXIT:-0}"\n')
+        (bin_dir / 'systemctl').chmod(0o755)
+        shell = (
+            'set -euo pipefail\n'
+            'PRESERVE_REDIRECT_WORK=0\n'
+            + helper
+            + '\napply_www_redirects\n'
+            + 'echo "PRESERVE_REDIRECT_WORK=$PRESERVE_REDIRECT_WORK"\n'
+        )
+        env = dict(
+            os.environ,
+            PATH=str(bin_dir) + ':' + os.environ['PATH'],
+            WORK_DIR=str(work_dir),
+            MOCK_NGINX_T_EXIT=str(nginx_t_exit),
+            MOCK_RELOAD_EXIT=str(reload_exit),
+        )
+        return subprocess.run(['bash', '-c', shell], env=env, text=True, capture_output=True)
+
+    def test_www_redirects_apply_and_recoverability(self):
+        # 1. First install + success, and failure rollbacks (nginx -t / reload)
+        for fail_mode in ('none', 'nginx_t', 'reload'):
+            with self.subTest(case='first_install', fail_mode=fail_mode), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                nginx_dir = root / 'nginx'
+                nginx_dir.mkdir()
+                work_dir = root / 'work'
+                work_dir.mkdir()
+                www_conf = nginx_dir / 'www.conf'
+                www_conf.write_text('server {\n    server_name www.xiaoyuanvc.com;\n}\n')
+                res = self.run_apply_redirects(
+                    root, nginx_dir, work_dir,
+                    nginx_t_exit=1 if fail_mode == 'nginx_t' else 0,
+                    reload_exit=1 if fail_mode == 'reload' else 0,
+                )
+                self.assertEqual(res.returncode, 0, res.stderr)
+                redirects_conf = nginx_dir / 'xyvc-www-redirects.conf'
+                if fail_mode == 'none':
+                    self.assertIn('已生效', res.stdout)
+                    self.assertTrue(redirects_conf.exists())
+                    self.assertIn(f'include {redirects_conf};', www_conf.read_text())
+                else:
+                    self.assertNotIn('已生效', res.stdout)
+                    self.assertFalse(redirects_conf.exists())
+                    self.assertNotIn('include ', www_conf.read_text())
+
+        # 2. Existing include + nginx -t / reload failure preserves prior rules
+        for fail_mode in ('nginx_t', 'reload'):
+            with self.subTest(case='existing_include', fail_mode=fail_mode), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                nginx_dir = root / 'nginx'
+                nginx_dir.mkdir()
+                work_dir = root / 'work'
+                work_dir.mkdir()
+                redirects_conf = nginx_dir / 'xyvc-www-redirects.conf'
+                redirects_conf.write_text('# OLD_RULE_MARKER\n')
+                www_conf = nginx_dir / 'www.conf'
+                www_conf.write_text(f'server {{\n    server_name www.xiaoyuanvc.com;\n    include {redirects_conf};\n}}\n')
+                res = self.run_apply_redirects(
+                    root, nginx_dir, work_dir,
+                    nginx_t_exit=1 if fail_mode == 'nginx_t' else 0,
+                    reload_exit=1 if fail_mode == 'reload' else 0,
+                )
+                self.assertEqual(res.returncode, 0, res.stderr)
+                self.assertNotIn('已生效', res.stdout)
+                self.assertEqual(redirects_conf.read_text(), '# OLD_RULE_MARKER\n')
+                self.assertIn(f'include {redirects_conf};', www_conf.read_text())
+
+        # 3. Rollback write-back failure fails explicitly and preserves backup
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            nginx_dir = root / 'nginx'
+            nginx_dir.mkdir()
+            work_dir = root / 'work'
+            work_dir.mkdir()
+            redirects_conf = nginx_dir / 'xyvc-www-redirects.conf'
+            redirects_conf.write_text('# OLD_RULE_MARKER\n')
+            www_conf = nginx_dir / 'www.conf'
+            www_conf.write_text(f'server {{\n    server_name www.xiaoyuanvc.com;\n    include {redirects_conf};\n}}\n')
+            # Make redirects_conf read-only and nginx_dir non-writable? No: if redirects_conf is 0o444 and dir is 0o555 cp fails;
+            # Instead test write-back failure by making cp fail when restoring redirects_conf:
+            source = (ROOT / 'scripts/xyvc-sync.sh').read_text()
+            helper = source[source.index('WWW_REDIRECTS_CONF='):source.index('\necho "[1/6]')]
+            helper = helper.replace('/etc/nginx', str(nginx_dir))
+            bin_dir = root / 'bin'
+            bin_dir.mkdir()
+            (bin_dir / 'nginx').write_text('#!/usr/bin/env bash\nexit 1\n')
+            (bin_dir / 'nginx').chmod(0o755)
+            (bin_dir / 'systemctl').write_text('#!/usr/bin/env bash\nexit 0\n')
+            (bin_dir / 'systemctl').chmod(0o755)
+            shell = (
+                'set -euo pipefail\n'
+                'PRESERVE_REDIRECT_WORK=0\n'
+                + helper
+                + '\nrestore_www_redirects_state "$1" 1 "$2/missing.bak" 1 ""\n'
+            )
+            res = subprocess.run(
+                ['bash', '-c', shell, '_', str(www_conf), str(work_dir)],
+                env=dict(os.environ, PATH=str(bin_dir) + ':' + os.environ['PATH'], WORK_DIR=str(work_dir)),
+                encoding='utf-8', errors='replace', capture_output=True,
+            )
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn('ERROR: 无法恢复原规则文件', res.stderr)
+
+    def test_www_redirect_request_uri_regexes(self):
+        source = (ROOT / 'scripts/xyvc-sync.sh').read_text()
+        rules = [
+            (re.compile(m.group(1)), m.group(2))
+            for m in re.finditer(r'if \(\$request_uri ~ (\S+)\) \{ return 301 ([^;]+); \}', source)
+        ]
+        self.assertGreaterEqual(len(rules), 8)
+
+        def simulate(uri):
+            q_idx = uri.find('?')
+            args = uri[q_idx + 1:] if q_idx >= 0 else ''
+            is_args = '?' if args else ''
+            for pattern, target in rules:
+                match = pattern.search(uri)
+                if match:
+                    out = target.replace('$1', match.group(1) if match.lastindex else '')
+                    return out.replace('$is_args', is_args).replace('$args', args)
+            return None
+
+        self.assertEqual(simulate('/student.html'), '/student')
+        self.assertEqual(simulate('/student.html?utm=1&next=a.html'), '/student?utm=1&next=a.html')
+        self.assertIsNone(simulate('/student?next=foo.html'))
+        self.assertEqual(simulate('/learn/digital-startup/chapter-1.html?ref=1'), '/learn/digital-startup/chapter-1?ref=1')
+        self.assertIsNone(simulate('/learn/digital-startup/chapter-1?next=x.html'))
+        self.assertEqual(simulate('/learn/crypto-vc/start/chapter1-overview/index.html?a=1'), '/learn/crypto-vc/start/chapter1-overview/?a=1')
+        self.assertIsNone(simulate('/learn/crypto-vc/start/chapter1-overview/?ref=index.html'))
+        self.assertEqual(simulate('/index.html?a=1'), '/?a=1')
+        self.assertEqual(simulate('/resources.html?a=1'), '/resources/?a=1')
+        self.assertIsNone(simulate('//evil.com/foo.html'))
+        self.assertIsNone(simulate('//evil.com/index.html'))
+        self.assertIsNone(simulate('/unknown-missing-page'))
 
 
 if __name__ == '__main__':
