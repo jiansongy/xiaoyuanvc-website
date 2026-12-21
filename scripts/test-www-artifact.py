@@ -299,9 +299,58 @@ printf 200
         self.assertIsNone(simulate('/learn/crypto-vc/start/chapter1-overview/?ref=index.html'))
         self.assertEqual(simulate('/index.html?a=1'), '/?a=1')
         self.assertEqual(simulate('/resources.html?a=1'), '/resources/?a=1')
+        self.assertEqual(simulate('/resources/podcast.html?a=1'), '/resources/?a=1')
         self.assertIsNone(simulate('//evil.com/foo.html'))
         self.assertIsNone(simulate('//evil.com/index.html'))
         self.assertIsNone(simulate('/unknown-missing-page'))
+
+    def test_www_legacy_crypto_and_subpath_rewrites(self):
+        source = (ROOT / 'scripts/xyvc-sync.sh').read_text()
+        rewrites = [
+            (re.compile(m.group(1)), m.group(2))
+            for m in re.finditer(r'rewrite\s+(\S+)\s+(\S+)\s+permanent;', source)
+        ]
+        self.assertGreaterEqual(len(rewrites), 9)
+
+        def simulate_rewrite(path):
+            for pattern, target in rewrites:
+                match = pattern.search(path)
+                if match:
+                    out = target
+                    if match.lastindex:
+                        out = out.replace('$1', match.group(1))
+                    return out
+            return None
+
+        self.assertEqual(
+            simulate_rewrite('/learn/crypto-vc/start/bitcoin-introduction'),
+            '/learn/crypto-vc/start/chapter1-overview/',
+        )
+        self.assertEqual(
+            simulate_rewrite('/learn/crypto-vc/start/wallet-basics/'),
+            '/learn/crypto-vc/start/chapter2-overview/',
+        )
+        self.assertEqual(
+            simulate_rewrite('/learn/crypto-vc/start/ethereum'),
+            '/learn/crypto-vc/advanced/chapter3-overview/',
+        )
+        self.assertEqual(
+            simulate_rewrite('/learn/crypto-vc/advanced/defi-basics/'),
+            '/learn/crypto-vc/advanced/chapter4-overview/',
+        )
+        self.assertEqual(
+            simulate_rewrite('/learn/crypto-vc/advanced/ai-agents'),
+            '/learn/crypto-vc/advanced/chapter5-overview/',
+        )
+        self.assertEqual(
+            simulate_rewrite('/digital-startup/chapter-1.html'),
+            '/learn/digital-startup/chapter-1',
+        )
+        self.assertEqual(
+            simulate_rewrite('/crypto-vc/start/chapter1-overview/'),
+            '/learn/crypto-vc/start/chapter1-overview/',
+        )
+        self.assertIsNone(simulate_rewrite('/learn/crypto-vc/start/chapter1-overview/'))
 
 
 if __name__ == '__main__':
