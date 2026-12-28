@@ -6,6 +6,22 @@
 (function () {
   "use strict";
 
+  function isAutomatedBrowser() {
+    var nav = window.navigator;
+    if (!nav) return false;
+    if (nav.webdriver === true) return true;
+    var ua = nav.userAgent || "";
+    if (
+      /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|SlimerJS|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot|Bytespider|Googlebot|Bingbot|Baiduspider|YandexBot|DuckDuckBot|Slurp|Sogou|Exabot|facebookexternalhit|ia_archiver|SemrushBot|AhrefsBot|MJ12bot|DotBot|PetalBot|GPTBot|ClaudeBot|OAI-SearchBot|PerplexityBot|CCBot|Amazonbot|Applebot|DataForSeoBot|Seekport|BLEXBot/i.test(
+        ua,
+      )
+    ) {
+      return true;
+    }
+    if (window._phantom || window.__nightmare || window.callPhantom) return true;
+    return false;
+  }
+
   function initAnalytics() {
     if (
       window.location.hostname !== "xiaoyuanvc.com" &&
@@ -13,6 +29,7 @@
     ) {
       return;
     }
+    if (isAutomatedBrowser()) return;
     if (typeof window.gtag === "function") return;
 
     // Ensure gtag/js is loaded on pages that rely on main.js (e.g. student/teacher/resources)

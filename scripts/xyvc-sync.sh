@@ -191,10 +191,13 @@ apply_www_redirects() {
     location = /resources/ai-ready-check.html         { return 301 /resources/; }
     location = /resources/ai-employee-interview-guide { return 301 /resources/; }
     location = /resources/ai-employee-interview-guide.html { return 301 /resources/; }
+    location = /resources/4p-market-lab { return 301 /resources/; }
+    location = /resources/4p-market-lab/ { return 301 /resources/; }
     location = /resources/china-hackathon-calendar { return 301 /resources/china-hackathon-statistics; }
     # /about 与同名目录共存，内部读取 HTML 以保留统一的对外地址。
     rewrite ^/about$ /about.html last;
     location = /about/                             { return 301 /about$is_args$args; }
+    location = /teacher/                           { return 301 /teacher$is_args$args; }
     location = /shuchuangban                       { return 301 /teacher/shuchuangban$is_args$args; }
     location = /digital-startup                    { return 301 /learn/digital-startup/$is_args$args; }
     location = /digital-startup/                   { return 301 /learn/digital-startup/$is_args$args; }
@@ -230,6 +233,17 @@ apply_www_redirects() {
     if ($request_uri ~ ^/index\.html(?:\?.*)?$) { return 301 /$is_args$args; }
     if ($request_uri ~ ^/([^?/][^?]*)/index\.html(?:\?.*)?$) { return 301 /$1/$is_args$args; }
     if ($request_uri ~ ^/([^?/][^?]*)\.html(?:\?.*)?$) { return 301 /$1$is_args$args; }
+
+    # 对存在同名 .html 且无目录 index.html 的尾斜杠路径做 301 归一化（修复 /student/、/resources/<slug>/ 404 与 /teacher/ 403）
+    location ~ ^/(.+)/$ {
+        if (-f $document_root/$1/index.html) {
+            break;
+        }
+        if (-f $document_root/$1.html) {
+            return 301 /$1$is_args$args;
+        }
+        try_files $uri $uri/ =404;
+    }
 NGINX
   then
     echo "[nginx-redirects] WARN: 无法生成临时重定向配置，跳过重定向。" >&2
@@ -404,6 +418,9 @@ verify_redirect_nonfatal "/learn/crypto-vc/advanced/ai-agents"
 verify_redirect_nonfatal "/resources/podcast"
 verify_redirect_nonfatal "/preview-v2"
 verify_redirect_nonfatal "/digital-startup/chapter-1"
+verify_redirect_nonfatal "/teacher/"
+verify_redirect_nonfatal "/student/"
+verify_redirect_nonfatal "/resources/china-hackathon-statistics/"
 
 missing_path="/deployment-smoke-missing-${GITHUB_SHA}"
 missing_status="$("${origin[@]}" --output /dev/null --write-out '%{http_code}' "https://www.xiaoyuanvc.com$missing_path")"

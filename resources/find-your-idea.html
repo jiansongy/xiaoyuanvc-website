@@ -21,9 +21,11 @@
     <!-- GA4 -->
     <script>
       if (
-        location.hostname === "xiaoyuanvc.com" ||
-        location.hostname === "www.xiaoyuanvc.com"
-      ) {
+          (location.hostname === "xiaoyuanvc.com" ||
+            location.hostname === "www.xiaoyuanvc.com") &&
+          !navigator.webdriver &&
+          !/HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|Lighthouse|Bytespider|Googlebot|Bingbot|Baiduspider|PetalBot|AhrefsBot|SemrushBot|GPTBot|ClaudeBot|OAI-SearchBot|PerplexityBot/i.test(navigator.userAgent || "")
+        ) {
         var gaScript = document.createElement("script");
         gaScript.async = true;
         gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-LP5EB2HW33";

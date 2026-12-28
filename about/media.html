@@ -187,8 +187,10 @@
 <!-- Microsoft Clarity -->
     <script type="text/javascript">
         if (
-          location.hostname === "xiaoyuanvc.com" ||
-          location.hostname === "www.xiaoyuanvc.com"
+          (location.hostname === "xiaoyuanvc.com" ||
+            location.hostname === "www.xiaoyuanvc.com") &&
+          !navigator.webdriver &&
+          !/HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|Lighthouse|Bytespider|Googlebot|Bingbot|Baiduspider|PetalBot|AhrefsBot|SemrushBot|GPTBot|ClaudeBot|OAI-SearchBot|PerplexityBot/i.test(navigator.userAgent || "")
         ) {
           (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
