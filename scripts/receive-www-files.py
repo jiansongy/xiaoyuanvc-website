@@ -11,7 +11,11 @@ import sys
 from urllib.parse import quote, urlsplit
 
 LIMIT = 512 * 1024 * 1024
-CHUNK_SIZE = 512 * 1024
+CHUNK_SIZE = 256 * 1024
+SPEED_LIMIT = 2048
+SPEED_TIME = 25
+CHUNK_MAX_TIME = 150
+MAX_WORKERS = 3
 
 
 def digest(path):
@@ -55,13 +59,14 @@ def entries(manifest, sha):
 def _curl(url, destination, max_size, byte_range=None):
     command = ['curl', '-q', '--noproxy', '*', '--fail', '--silent', '--show-error',
                '--proto', '=https', '--http1.1', '--connect-timeout', '15',
-               '--speed-limit', '4096', '--speed-time', '20', '--max-time', '60',
-               '--retry', '2', '--retry-delay', '2', '--retry-max-time', '180',
+               '--speed-limit', str(SPEED_LIMIT), '--speed-time', str(SPEED_TIME),
+               '--max-time', str(CHUNK_MAX_TIME),
+               '--retry', '3', '--retry-delay', '2', '--retry-max-time', '360',
                '--max-filesize', str(max(1, max_size))]
     if byte_range is not None:
         command.extend(['--range', byte_range])
     command.extend(['--output', str(destination), url])
-    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=190)
+    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=370)
     if result.returncode:
         detail = result.stderr.decode('utf-8', 'replace').strip()
         label = urlsplit(url).path.rsplit('/', 1)[-1] or url
@@ -128,7 +133,7 @@ def assemble(manifest, sha, live, destination, base_url, fetch=download):
             raise ValueError('Downloaded file digest mismatch: ' + entry['path'])
         path.chmod(0o644)
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         list(pool.map(receive, changed))
     print('VERIFIED-FILES reused={} downloaded={} bytes={}'.format(
         reused, len(changed), sum(item['size'] for item in changed)))
