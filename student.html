@@ -700,6 +700,41 @@
       border-radius: var(--radius-full);
     }
 
+    .join-group-strip {
+      max-width: 860px;
+      margin: 2rem auto 0;
+      padding: 1.5rem 1.75rem;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .join-group-strip__text {
+      flex: 1 1 260px;
+    }
+    .join-group-strip__title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin: 0 0 0.35rem;
+    }
+    .join-group-strip__desc {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .bottom-cta-bar__qr-benefits {
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0.35rem 0 0;
+      line-height: 1.6;
+    }
+
     @media (max-width: 1024px) {
       .css-ladder { grid-template-columns: repeat(2, 1fr); }
     }
@@ -833,6 +868,7 @@
           <p class="page-hero__desc">选择你的方向：数创创业 或 加密创投</p>
           <div class="page-hero__actions">
             <a href="#directions" class="btn btn-primary">找我的方向 →</a>
+            <a href="#join-group" class="btn-outline-white">扫码加入学习群</a>
             <a href="#practice-tools" class="btn-outline-white">AI 创业实践工具</a>
           </div>
         </div>
@@ -880,6 +916,13 @@
         <div class="section-header">
           <h2 class="section-title" id="practice-tools-title">大学生 AI 创业实践工具</h2>
           <p class="section-subtitle">还没想法，先<a href="/resources/find-your-idea" data-analytics="opc_tool_click">用 AI 梳理创业方向</a>。有了想法，先访谈潜在用户，再<a href="/resources/rate-your-idea" data-analytics="opc_tool_click">用 AI 自检验证计划</a>。不知道该问什么，可以先看<a href="/resources/opc-startup-hungry-crowd#cases">数创班的 OPC 需求验证案例</a>。</p>
+        </div>
+        <div class="join-group-strip">
+          <div class="join-group-strip__text">
+            <h3 class="join-group-strip__title">不想一个人摸索？加入校园VC 学生学习群</h3>
+            <p class="join-group-strip__desc">免费获取数创 / 加密教程答疑、2027 黑客松找队友与高校 AI 创业同行交流，备注「学习群」即可通过。</p>
+          </div>
+          <a href="#join-group" class="btn btn-primary">获取进群二维码 →</a>
         </div>
       </div>
     </section>
@@ -1033,10 +1076,12 @@
         <div class="bottom-cta-bar__actions">
           <a href="/learn/digital-startup/" class="btn btn-primary">看数创第一课 →</a>
           <a href="/learn/crypto-vc/" class="btn-outline-white">看加密第一课</a>
+          <a href="#join-group" class="btn-outline-white">扫码进学习群 ↓</a>
         </div>
         <div class="bottom-cta-bar__qr" id="join-group">
           <img src="assets/qrcode/wechat-assistant.png" alt="殷教授的助教老师 微信二维码" loading="lazy" width="312" height="292" />
           <p>扫码添加殷教授的助教老师，备注「学习群」</p>
+          <p class="bottom-cta-bar__qr-benefits">进群可获：免费教程答疑 · 2027 黑客松组队 · AI 创业实践资料</p>
         </div>
       </div>
     </section>
