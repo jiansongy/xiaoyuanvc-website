@@ -126,6 +126,40 @@
 /resources/ai-employee-interview-guide /resources/ 301
 /resources/ai-employee-interview-guide.html /resources/ 301
 
+# 修复历史相对链接导致爬虫在根目录误抓 /<slug> 的 404，以及旧 /projects 与加密教程子路径 404
+/projects /resources/ 301
+/projects/ /resources/ 301
+/learn/crypto-vc/start/risk-management/* /learn/crypto-vc/start/chapter2-overview/ 301
+/learn/crypto-vc/start/wallet-basics/* /learn/crypto-vc/start/chapter2-overview/ 301
+/ai-entrepreneurship-programs-comparison /resources/ai-entrepreneurship-programs-comparison 301
+/ai-era-entrepreneurship-skills /resources/ai-era-entrepreneurship-skills 301
+/ai-opportunity /resources/ai-opportunity 301
+/ai-startup-roadmap /resources/ai-startup-roadmap 301
+/china-hackathon-statistics /resources/china-hackathon-statistics 301
+/chinese-web3-startup-course /resources/chinese-web3-startup-course 301
+/crypto-investing-guide /resources/crypto-investing-guide 301
+/digital-entrepreneurship-platforms /resources/digital-entrepreneurship-platforms 301
+/digital-nomad-skills /resources/digital-nomad-skills 301
+/entrecoach /resources/entrecoach 301
+/find-what-you-want /resources/find-what-you-want 301
+/find-your-idea /resources/find-your-idea 301
+/free-digital-entrepreneurship-courses /resources/free-digital-entrepreneurship-courses 301
+/hackathon-starter-guide /resources/hackathon-starter-guide 301
+/hard-tech-check /resources/hard-tech-check 301
+/how-to-find-first-users /resources/how-to-find-first-users 301
+/how-to-validate-demand /resources/how-to-validate-demand 301
+/my-explorations /resources/my-explorations 301
+/no-code-ai-startup /resources/no-code-ai-startup 301
+/opc-startup-hungry-crowd /resources/opc-startup-hungry-crowd 301
+/platforms-comparison /resources/platforms-comparison 301
+/rate-your-idea /resources/rate-your-idea 301
+/returnee-startup-beijing-guide /resources/returnee-startup-beijing-guide 301
+/scb11-opc-teaching-notes /resources/scb11-opc-teaching-notes 301
+/tools-presentation /resources/tools-presentation 301
+/what-is-digital-entrepreneurship-education /resources/what-is-digital-entrepreneurship-education 301
+/yc-startup-school-chinese-alternative /resources/yc-startup-school-chinese-alternative 301
+/zero-to-hero-book /resources/zero-to-hero-book 301
+
 # 4P 市场定位实验室已下架，旧链接承接到资源中心
 /resources/4p-market-lab /resources/ 301
 /resources/4p-market-lab/ /resources/ 301

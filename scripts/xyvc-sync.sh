@@ -218,10 +218,15 @@ apply_www_redirects() {
 
     # 加密教程由 29 个细分课时收敛为五个完整章节；与 _redirects 对齐，避免 www 产生 404
     rewrite ^/learn/crypto-vc/start/(?:bitcoin-introduction|what-is-blockchain|solana|chain-comparison|wallet-practice)/?$ /learn/crypto-vc/start/chapter1-overview/ permanent;
-    rewrite ^/learn/crypto-vc/start/(?:exchanges|wallet-basics|security-basics|risk-management|tools-and-learning-method)/?$ /learn/crypto-vc/start/chapter2-overview/ permanent;
+    rewrite ^/learn/crypto-vc/start/(?:exchanges|wallet-basics|security-basics|risk-management|tools-and-learning-method)(?:/.*)?$ /learn/crypto-vc/start/chapter2-overview/ permanent;
     rewrite ^/learn/crypto-vc/start/ethereum/?$ /learn/crypto-vc/advanced/chapter3-overview/ permanent;
     rewrite ^/learn/crypto-vc/advanced/(?:stablecoin-basics|yield-stablecoin|etf-traditional-finance|defi-basics|uniswap-practice|nft-digital-ownership|gamefi|memecoin-culture|pump-fun|kol-evaluation|rwa-tokenization)/?$ /learn/crypto-vc/advanced/chapter4-overview/ permanent;
     rewrite ^/learn/crypto-vc/advanced/(?:hyperliquid|polymarket|ai-agents|depin|nof1-quantitative-trading|ai-tools|graduation-project)/?$ /learn/crypto-vc/advanced/chapter5-overview/ permanent;
+
+    # 修复历史相对链接导致爬虫在根目录误抓 /<slug> 的 404，以及旧 /projects 入口
+    location = /projects { return 301 /resources/; }
+    location = /projects/ { return 301 /resources/; }
+    rewrite ^/(ai-entrepreneurship-programs-comparison|ai-era-entrepreneurship-skills|ai-opportunity|ai-startup-roadmap|china-hackathon-statistics|chinese-web3-startup-course|crypto-investing-guide|digital-entrepreneurship-platforms|digital-nomad-skills|entrecoach|find-what-you-want|find-your-idea|free-digital-entrepreneurship-courses|hackathon-starter-guide|hard-tech-check|how-to-find-first-users|how-to-validate-demand|my-explorations|no-code-ai-startup|opc-startup-hungry-crowd|platforms-comparison|rate-your-idea|returnee-startup-beijing-guide|scb11-opc-teaching-notes|tools-presentation|what-is-digital-entrepreneurship-education|yc-startup-school-chinese-alternative|zero-to-hero-book)/?$ /resources/$1 permanent;
 
     # 仅按原始 $request_uri 首个非斜杠路径段（[^?/][^?]*）做 .html 301 规范化，避免吞掉 query、产生 // 或触发内部循环
     if ($request_uri ~ ^/resources\.html(?:\?.*)?$) { return 301 /resources/$is_args$args; }
