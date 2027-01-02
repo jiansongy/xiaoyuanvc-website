@@ -169,6 +169,27 @@ class RelayTests(unittest.TestCase):
         self.assertLessEqual(files_receiver.CHUNK_SIZE / files_receiver.SPEED_LIMIT, files_receiver.CHUNK_MAX_TIME)
         self.assertLessEqual(files_receiver.MAX_WORKERS, 4)
 
+    def test_curl_retries_transient_connect_timeout_and_succeeds(self):
+        calls = []
+        class Result:
+            def __init__(self, code, stderr=b''):
+                self.returncode = code
+                self.stderr = stderr
+        def fake_run(cmd, stdout, stderr, timeout):
+            calls.append(cmd)
+            if len(calls) < 2:
+                return Result(28, b'curl: (28) Operation timed out after 30001 milliseconds')
+            return Result(0)
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / 'about.html'
+            with patch.object(files_receiver.subprocess, 'run', side_effect=fake_run), \
+                 patch.object(files_receiver.time, 'sleep') as sleep_mock:
+                files_receiver._curl('https://relay.test/files/about.html', target, 1024)
+            self.assertEqual(len(calls), 2)
+            self.assertIn('--retry-connrefused', calls[0])
+            self.assertEqual(calls[0][calls[0].index('--connect-timeout') + 1], str(files_receiver.CONNECT_TIMEOUT))
+            sleep_mock.assert_called_once_with(3)
+
     def test_workflow_uses_bangkok_and_no_paid_oss_dependency(self):
         workflow = (ROOT / '.github/workflows/deploy-www-origin.yml').read_text()
         self.assertNotIn('XYVC_OSS', workflow)

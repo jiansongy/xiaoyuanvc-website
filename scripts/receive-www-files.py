@@ -8,14 +8,18 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from urllib.parse import quote, urlsplit
 
 LIMIT = 512 * 1024 * 1024
 CHUNK_SIZE = 256 * 1024
+CONNECT_TIMEOUT = 30
 SPEED_LIMIT = 2048
 SPEED_TIME = 25
 CHUNK_MAX_TIME = 150
-MAX_WORKERS = 3
+CURL_ATTEMPTS = 3
+TRANSIENT_CURL_CODES = frozenset((6, 7, 18, 28, 35, 52, 55, 56))
+MAX_WORKERS = 2
 
 
 def digest(path):
@@ -58,21 +62,28 @@ def entries(manifest, sha):
 
 def _curl(url, destination, max_size, byte_range=None):
     command = ['curl', '-q', '--noproxy', '*', '--fail', '--silent', '--show-error',
-               '--proto', '=https', '--http1.1', '--connect-timeout', '15',
+               '--proto', '=https', '--http1.1', '--connect-timeout', str(CONNECT_TIMEOUT),
                '--speed-limit', str(SPEED_LIMIT), '--speed-time', str(SPEED_TIME),
                '--max-time', str(CHUNK_MAX_TIME),
-               '--retry', '3', '--retry-delay', '2', '--retry-max-time', '360',
+               '--retry', '3', '--retry-delay', '2', '--retry-connrefused', '--retry-max-time', '240',
                '--max-filesize', str(max(1, max_size))]
     if byte_range is not None:
         command.extend(['--range', byte_range])
     command.extend(['--output', str(destination), url])
-    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=370)
-    if result.returncode:
-        detail = result.stderr.decode('utf-8', 'replace').strip()
-        label = urlsplit(url).path.rsplit('/', 1)[-1] or url
-        suffix = (' (' + detail + ')') if detail else ''
-        raise RuntimeError('Relay file download failed: curl status={} file={}{}'.format(
-            result.returncode, label, suffix))
+    last_result = None
+    for attempt in range(1, CURL_ATTEMPTS + 1):
+        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=255)
+        if result.returncode == 0:
+            return
+        last_result = result
+        if result.returncode not in TRANSIENT_CURL_CODES or attempt == CURL_ATTEMPTS:
+            break
+        time.sleep(3 * attempt)
+    detail = last_result.stderr.decode('utf-8', 'replace').strip()
+    label = urlsplit(url).path.rsplit('/', 1)[-1] or url
+    suffix = (' (' + detail + ')') if detail else ''
+    raise RuntimeError('Relay file download failed: curl status={} file={}{}'.format(
+        last_result.returncode, label, suffix))
 
 
 def download(url, destination, max_size, exact_size=None):
