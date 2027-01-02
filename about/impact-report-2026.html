@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OPC 改变世界：校园VC 2026 年度影响力报告｜大学生 AI 创业实战成绩单</title>
+    <meta
+      name="description"
+      content="校园VC发布2026年度影响力报告：全年举办2期数字创业精英班、培养200+学员、跑出46个可追溯OPC实战项目；大创社群迈入第8年新增70+会员、举办11场创业问诊与6期创享会；CSS播客更新38期、累计播放9万+、订阅突破1万。"
+    />
+    <link rel="canonical" href="https://xiaoyuanvc.com/about/impact-report-2026" />
+    <link rel="icon" href="/assets/favicon.ico" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="校园VC" />
+    <meta property="og:title" content="OPC 改变世界：校园VC 2026 年度影响力报告" />
+    <meta
+      property="og:description"
+      content="2期数创班200+学员跑出46个可追溯OPC实战项目，大创社群迈入第8年新增70+会员，CSS播客更新38期订阅破1万。查看校园VC 2026完整实战复盘与2027规划。"
+    />
+    <meta property="og:url" content="https://xiaoyuanvc.com/about/impact-report-2026" />
+    <meta property="og:image" content="https://xiaoyuanvc.com/assets/about/impact-report-2026-cover.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OPC 改变世界：校园VC 2026 年度影响力报告" />
+    <meta
+      name="twitter:description"
+      content="2期数创班200+学员跑出46个可追溯OPC实战项目，大创社群迈入第8年新增70+会员，CSS播客更新38期订阅破1万。"
+    />
+    <meta name="twitter:image" content="https://xiaoyuanvc.com/assets/about/impact-report-2026-cover.webp" />
+
+    <link rel="stylesheet" href="/assets/fonts/inter.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/resources/resources.css" />
+
+    <style>
+      .report-cover {
+        margin: 0 0 2rem;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      .report-cover img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .report-kpis {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin: 1.5rem 0 2rem;
+      }
+      .report-kpi {
+        background: var(--color-bg-secondary);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+      }
+      .report-kpi__tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--color-brand);
+        background: var(--color-brand-light);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        margin-bottom: 0.5rem;
+      }
+      .report-kpi__num {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        line-height: 1.25;
+        margin: 0 0 0.35rem;
+      }
+      .report-kpi__desc {
+        font-size: 0.875rem;
+        color: var(--color-text-secondary);
+        line-height: 1.6;
+        margin: 0;
+      }
+      .report-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.25rem 0 2rem;
+      }
+      .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9375rem;
+        min-width: 520px;
+      }
+      .report-table th,
+      .report-table td {
+        text-align: left;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        vertical-align: top;
+      }
+      .report-table th {
+        background: var(--color-bg-secondary);
+        font-weight: 600;
+        color: var(--color-text-primary);
+      }
+      .report-cases {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin: 1.5rem 0 2rem;
+      }
+      .report-case {
+        background: var(--color-bg-card);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+      }
+      .report-case__title {
+        font-size: 1.0625rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin: 0 0 0.5rem;
+      }
+      .report-case__text {
+        font-size: 0.9375rem;
+        color: var(--color-text-secondary);
+        line-height: 1.65;
+        margin: 0;
+      }
+      .report-toc {
+        background: var(--color-bg-secondary);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.25rem;
+        margin: 1.5rem 0 2rem;
+      }
+      .report-toc__title {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--color-text-secondary);
+        margin: 0 0 0.5rem;
+      }
+      .report-toc ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+      .report-toc li {
+        margin: 0.25rem 0;
+      }
+      .report-source {
+        font-size: 0.875rem;
+        color: var(--color-text-tertiary);
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        padding-top: 1.25rem;
+        margin-top: 2.5rem;
+      }
+      @media (max-width: 640px) {
+        .report-kpis,
+        .report-cases {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+    <!-- Structured Data: Report + FAQPage + BreadcrumbList -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Report",
+            "@id": "https://xiaoyuanvc.com/about/impact-report-2026#report",
+            "name": "OPC 改变世界：校园VC 2026 年度影响力报告",
+            "headline": "OPC 改变世界：校园VC 2026 年度影响力报告",
+            "description": "校园VC 2026年度影响力报告完整记录：2期数字创业精英班200+学员跑出46个可追溯OPC实战项目，大创社群迈入第8年新增70+会员并举办11场创业问诊、6期创享会（累计162期）及3次线下开放日，CSS播客更新38期、累计播放9万+、订阅突破1万，以及2027年发展规划。",
+            "datePublished": "2026-12-31",
+            "dateModified": "2027-01-02",
+            "inLanguage": "zh-CN",
+            "url": "https://xiaoyuanvc.com/about/impact-report-2026",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://xiaoyuanvc.com/about/impact-report-2026"
+            },
+            "image": "https://xiaoyuanvc.com/assets/about/impact-report-2026-cover.webp",
+            "author": {
+              "@type": "EducationalOrganization",
+              "@id": "https://xiaoyuanvc.com/#org",
+              "name": "校园VC",
+              "url": "https://xiaoyuanvc.com"
+            },
+            "publisher": {
+              "@type": "EducationalOrganization",
+              "@id": "https://xiaoyuanvc.com/#org",
+              "name": "校园VC",
+              "url": "https://xiaoyuanvc.com",
+              "logo": "https://xiaoyuanvc.com/assets/logo-color.png"
+            },
+            "about": {
+              "@id": "https://xiaoyuanvc.com/#org"
+            },
+            "mentions": [
+              {
+                "@type": "Person",
+                "@id": "https://xiaoyuanvc.com/about#founder",
+                "name": "殷建松",
+                "url": "https://xiaoyuanvc.com/about"
+              }
+            ],
+            "isBasedOn": "https://mp.weixin.qq.com/s/r6eu-4OA9QIZUa4UzekS6Q",
+            "keywords": [
+              "校园VC",
+              "2026年度影响力报告",
+              "OPC一人公司",
+              "大学生AI创业",
+              "数字创业精英班",
+              "大创社群",
+              "CSS播客",
+              "加密创投营",
+              "高校创新创业教育"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://xiaoyuanvc.com/about/impact-report-2026#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "校园VC 在 2026 年取得了哪些核心实战成果？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "2026 年，校园VC 举办了 2 期数字创业精英班（第 10 期、第 11 期），带出 200+ 名学员，跑出 46 个可追溯的 OPC（一人公司）实战项目；大创社群迈入第 8 个年费周期，新增 70+ 名会员，全年举办 11 场一对一创业问诊、6 期创享会（累计 162 期）和 3 次线下开放日；CSS 播客全年更新 38 期，累计播放 9 万+，订阅突破 1 万；公众号粉丝达到 1.5 万，免费日报群聚集 100+ 位成员。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "校园VC 推动的 OPC（一人公司）大学生创业实战有哪些真实案例？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在 2026 年第 11 期数创班的 46 个实战项目中，典型案例包括：A 团队（师范生用 AI 帮老师做微课，访谈 100 位用户，签下 3 笔付费订单并获 2 个复购意向，获当期第一名）；B 团队（帮家族机电老店通过 SEO 和 GEO 获取线上客户）；C 团队（用 AI 漫剧帮河南烩面馆做推广并获得老板反馈）；D 团队（从向雨伞厂推销视频转向自主拍短视频卖伞验证订单）。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "校园VC 大创社群 2026–2027 年的费用和权益是什么？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "校园VC 大创社群已进入第 8 个年费周期，常年提供创享会、一对一项目梳理、创始人创业问诊和资源对接。年费分为三档：299 元（在校生）、399 元（刚毕业的创业者）、499 元（连续创业者）。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "高校老师和大学生在 2027 年可以如何参与校园VC？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "大学生可以免费阅读官网数字创业教程与加密创投教程、免费加入每日《数创日报》与《加密创投日报》学习群、加入大创社群，或报名 2027 年 1 月 7 日开课的第四期加密创投营；高校创业学院与教师可以联系校园VC 合作引入数创班 OPC 实战课程或 3 小时课堂版火种节。"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://xiaoyuanvc.com/" },
+              { "@type": "ListItem", "position": 2, "name": "关于校园VC", "item": "https://xiaoyuanvc.com/about" },
+              { "@type": "ListItem", "position": 3, "name": "2026 年度影响力报告", "item": "https://xiaoyuanvc.com/about/impact-report-2026" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+      if (
+        (location.hostname === "xiaoyuanvc.com" ||
+          location.hostname === "www.xiaoyuanvc.com") &&
+        !navigator.webdriver &&
+        !/HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|Lighthouse|Bytespider|Googlebot|Bingbot|Baiduspider|PetalBot|AhrefsBot|SemrushBot|GPTBot|ClaudeBot|OAI-SearchBot|PerplexityBot/i.test(navigator.userAgent || "")
+      ) {
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zpc1cxkeni");
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ====== Navigation ====== -->
+    <nav class="nav" id="nav">
+      <div class="nav__inner">
+        <a class="nav__logo" href="/" aria-label="校园VC 首页">
+          <img src="/assets/logo-color.png" alt="校园VC Logo" width="81" height="40" />
+        </a>
+        <button class="nav__hamburger" id="navHamburger" aria-label="打开导航菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav__menu" id="navMenu">
+          <div class="nav__links">
+            <a class="nav__link" href="/">首页</a>
+            <div class="nav__item nav__item--dropdown">
+              <a class="nav__link" href="/student">我是学生<span class="nav__caret" aria-hidden="true">▾</span></a>
+              <div class="nav__submenu" role="menu">
+                <a class="nav__submenu-link" href="/student#scb" role="menuitem">数创方向</a>
+                <a class="nav__submenu-link" href="/student#css" role="menuitem">加密方向</a>
+              </div>
+            </div>
+            <div class="nav__item nav__item--dropdown">
+              <a class="nav__link" href="/teacher">我是教师<span class="nav__caret" aria-hidden="true">▾</span></a>
+              <div class="nav__submenu" role="menu">
+                <a class="nav__submenu-link" href="/teacher/shuchuangban" role="menuitem">数创班</a>
+                <a class="nav__submenu-link" href="/teacher/huozhong" role="menuitem">火种节</a>
+              </div>
+            </div>
+            <a class="nav__link" href="/resources/">资源中心</a>
+            <a class="nav__link active" href="/about">关于我们</a>
+            <a class="nav__link" href="/#contact">联系我们</a>
+          </div>
+        </div>
+        <div class="nav__overlay" id="navOverlay"></div>
+      </div>
+    </nav>
+
+    <main class="article-page" id="main-content">
+      <header class="article-header">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span class="breadcrumb__separator">/</span>
+          <a href="/about">关于校园VC</a>
+          <span class="breadcrumb__separator">/</span>
+          <span class="breadcrumb__current">2026 年度影响力报告</span>
+        </nav>
+        <div class="article-header__meta">
+          <span>发布方：<a href="/about">校园VC</a></span>
+          <span>&middot;</span>
+          <time datetime="2026-12-31">2026-12-31 发布</time>
+          <span>&middot;</span>
+          <time datetime="2027-01-02">2027-01-02 官网归档</time>
+        </div>
+        <h1 class="article-header__title">OPC 改变世界：校园VC 2026 年度影响力报告</h1>
+        <p class="article-header__subtitle">
+          陪伴大学生走进真实市场，用 AI 做产品、找用户、拿订单，连接高校教师与产业伙伴。
+        </p>
+      </header>
+
+      <article class="article-content">
+        <figure class="report-cover">
+          <img
+            src="/assets/about/impact-report-2026-cover.webp"
+            alt="校园VC 2026 年度影响力报告封面：10年推动100万大学生创业，我们一直在路上"
+            width="1080"
+            height="595"
+            decoding="async"
+          />
+        </figure>
+
+        <!-- Answer-First Executive Summary for Readers & AI Engines -->
+        <div class="callout callout--info" id="summary">
+          <div>
+            <p><strong>核心摘要（2026 年度成绩单）</strong></p>
+            <p>
+              2026 年，校园VC 聚焦「AI 时代的大学生创业实战」，围绕 <strong>OPC（One Person Company，一人公司）</strong> 范式升级课程与社群：全年举办 <strong>2 期数字创业精英班</strong>，带出 <strong>200+ 名学员</strong>，跑出 <strong>46 个可追溯的 OPC 实战项目</strong>；<a href="/dachuang">大创社群</a>迈入第 8 个年费周期，新增 <strong>70+ 名会员</strong>，举办 <strong>11 场创业问诊</strong>、<strong>6 期创享会（累计 162 期）</strong>与 <strong>3 次线下开放日</strong>；CSS 播客全年更新 <strong>38 期</strong>，累计播放 <strong>9 万+</strong>，订阅突破 <strong>1 万</strong>；公众号粉丝达到 <strong>1.5 万</strong>，免费日报群聚集 <strong>100+</strong> 位伙伴。
+            </p>
+          </div>
+        </div>
+
+        <nav class="report-toc" aria-label="报告目录">
+          <p class="report-toc__title">报告目录</p>
+          <ul>
+            <li><a href="#scorecard">2026 年度数据成绩单（口径一览）</a></li>
+            <li><a href="#practice">01 实战：从「创业学习者」到「真正创造者」</a></li>
+            <li><a href="#community">02 社群：从一个人探索，到一群人共同创业</a></li>
+            <li><a href="#frontier">03 前沿：发现 AI 与数字科技带来的新机会</a></li>
+            <li><a href="#campus-industry">04 走进高校，也走进产业</a></li>
+            <li><a href="#plan-2027">05 2027 年，我们要去哪里？</a></li>
+            <li><a href="#join">06 如何加入我们？</a></li>
+            <li><a href="#faq">常见问题（FAQ）</a></li>
+          </ul>
+        </nav>
+
+        <p>
+          2026 年，AI 彻底改写了创业的玩法。以前年轻人想创业，得先凑齐团队、技术、资金，还得熬上大把时间；现在有了 AI，一个人就能把做产品、找用户、跑商业这整套事干下来——<strong>一个人，也可以是一家公司（OPC）</strong>。
+        </p>
+        <p>
+          这不只是创业方式变了，更是大学生创业教育升级的好机会。2026 年，校园VC 只死磕一件事：拉着全国高校老师和大学生，把 AI 真正用进创业实战里。我们不满足于在课堂上讲理论，而是陪学生找到真问题、做出真产品、服务真用户，赚到第一笔真金白银。
+        </p>
+
+        <h2 id="scorecard">2026 年度数据成绩单</h2>
+
+        <div class="report-kpis">
+          <div class="report-kpi">
+            <span class="report-kpi__tag">实战</span>
+            <p class="report-kpi__num">46 个 OPC 项目</p>
+            <p class="report-kpi__desc">2 期数字创业精英班，带出 200+ 名学员，跑出 46 个可追溯的 OPC 实战项目。</p>
+          </div>
+          <div class="report-kpi">
+            <span class="report-kpi__tag">社群</span>
+            <p class="report-kpi__num">第 8 年 · 70+ 新会员</p>
+            <p class="report-kpi__desc">举办 11 场创业问诊、6 期创享会（累计 162 期）、3 次线下开放日。</p>
+          </div>
+          <div class="report-kpi">
+            <span class="report-kpi__tag">前沿</span>
+            <p class="report-kpi__num">CSS 播客订阅破 1 万</p>
+            <p class="report-kpi__desc">全年更新 38 期，累计播放 9 万+，推出「周热点」栏目；第 3 期加密创投营结营。</p>
+          </div>
+          <div class="report-kpi">
+            <span class="report-kpi__tag">影响</span>
+            <p class="report-kpi__num">1.5 万公众号粉丝</p>
+            <p class="report-kpi__desc">免费日报群聚集 100+ 位每天追踪 AI 与加密前沿的伙伴。</p>
+          </div>
+        </div>
+
+        <div class="report-table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>维度</th>
+                <th>核心指标</th>
+                <th>统计口径与说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>OPC 实战教学</strong></td>
+                <td>2 期数创班 · 200+ 学员 · 46 个可追溯 OPC 项目</td>
+                <td>2026 年度数据（含第 10 期、第 11 期<a href="/teacher/shuchuangban">数字创业精英班</a>）</td>
+              </tr>
+              <tr>
+                <td><strong>大创社群运营</strong></td>
+                <td>新增 70+ 会员 · 11 场创业问诊 · 6 期创享会 · 3 次线下开放日</td>
+                <td>2026 年度数据；创享会历史累计已达 162 期，社群迈入第 8 个年费周期</td>
+              </tr>
+              <tr>
+                <td><strong>加密创投 CSS</strong></td>
+                <td>CSS 播客更新 38 期 · 累计播放 9 万+ · 订阅突破 1 万</td>
+                <td>38 期为 2026 年度更新；播放量与订阅数为截至 2026 年底累计</td>
+              </tr>
+              <tr>
+                <td><strong>内容与日报</strong></td>
+                <td>公众号粉丝 1.5 万 · 免费日报群 100+ 人</td>
+                <td>截至 2026 年底状态；日报群每日推送《数创日报》与《加密创投日报》</td>
+              </tr>
+              <tr>
+                <td><strong>长期使命</strong></td>
+                <td>10 年推动 100 万大学生创业</td>
+                <td>校园VC 长期愿景与使命目标（非已完成业绩）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          数字背后，是一群不想只停留在听课、急着亲手干出点名堂的年轻人。他们走出象牙塔，一头扎进真实市场，把脑子里的想法变成了能用的产品和真生意。
+        </p>
+
+        <h2 id="practice">01 实战：从「创业学习者」到「真正创造者」</h2>
+        <p><strong>AI 让人人都能做产品，创业课该教的是怎么拿到商业结果。</strong></p>
+        <p>
+          2026 年，AI 智能体跑得飞快，OPC（一人公司）成了创业圈的新热点。一个人带一群 AI 员工，就能把做产品、找客户、跑通赚钱逻辑全包圆。大学生创业教育也必须跟着升级。
+        </p>
+        <p>
+          我们在<a href="/teacher/shuchuangban">数创班（数字创业精英班）</a>直接改成了实战模式：课堂不再只问「你学到了什么」，而是问<strong>「你做出了什么？谁愿意为它买单？」</strong>交一份商业计划书不再是终点，我们推着学生去找真问题、亲手做产品、直面用户，拼出第一笔真实收入。
+        </p>
+        <p>
+          2026 年两期数创班，一共带出 <strong>200+ 名学员</strong>，跑出 <strong>46 个可追溯的 OPC 实战项目</strong>。以下是第 11 期数创班的 4 个真实案例：
+        </p>
+
+        <div class="report-cases">
+          <div class="report-case">
+            <h3 class="report-case__title">A 团队：师范生用 AI 做微课，拿下真实付费</h3>
+            <p class="report-case__text">
+              果断放弃拍脑袋想出来的 AI 短剧，转头解决身边老师做微课费时费力的真痛点。聊了 100 位用户，直接签下 3 笔付费订单，还拿到 2 个复购意向，一举拿下第 11 期数创班第一名。
+            </p>
+          </div>
+          <div class="report-case">
+            <h3 class="report-case__title">B 团队：帮老爸的机电老店在网上找客户</h3>
+            <p class="report-case__text">
+              「刷书 App」没跑通，马上掉头瞄准队员老爸压着上千台发电机的传统老店，用 SEO 和 GEO 帮实体店打开线上获客渠道。
+            </p>
+          </div>
+          <div class="report-case">
+            <h3 class="report-case__title">C 团队：用 AI 漫剧帮街头烩面馆拉客</h3>
+            <p class="report-case__text">
+              硬着头皮用 AI 做出第一条推广视频，拿给河南烩面馆老板看，没想到老板很买账，还提了一堆接地气的修改意见。学生头一回明白：产品不是自己觉得好就行，得客户点头才算数。
+            </p>
+          </div>
+          <div class="report-case">
+            <h3 class="report-case__title">D 团队：先卖出一把伞，再谈一百家厂</h3>
+            <p class="report-case__text">
+              学校周边有上千家雨伞厂，但老板们根本不愿为拍视频掏钱。团队很快想通了：老板要的不是视频，是订单。于是干脆调整方向，自己下场拍短视频卖伞。
+            </p>
+          </div>
+        </div>
+
+        <p>
+          这些故事里，有开单的喜悦，有踩坑后的转身，也有第一次见客户时的手心冒汗。我们希望大学生毕业时带走的不只是一纸文凭和一份 BP，还有亲手做过的产品、真实的客户反馈，以及第一次实战的底气。
+        </p>
+        <p>
+          延伸阅读：
+          <a href="/resources/scb11-opc-teaching-notes">AI 会做产品，OPC 创业课还教什么？（第 11 期数创班教学笔记）</a>
+          ·
+          <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjI0NzA3NA==&amp;mid=2247527166&amp;idx=1&amp;sn=bfa083c4796b5161bbf518169f9724a7&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">第 11 期数创班微信复盘</a>
+          ·
+          <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjI0NzA3NA==&amp;mid=2247525807&amp;idx=1&amp;sn=7362045089a264c9d149baad890641ff&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">第 10 期数创班报告</a>
+        </p>
+
+        <h2 id="community">02 社群：从一个人探索，到一群人共同创业</h2>
+        <p><strong>创造者需要的不只是工具，还需要同路人。</strong></p>
+        <p>
+          AI 能帮你把产品做出来，但创业本身依然很难——从 0 到 1 怎么迈步？第一批用户去哪找？卡壳了该问谁？创业最难的往往不是技术，而是孤独和走弯路。2026 年，又有 <strong>70 多位新伙伴</strong>加入<a href="/dachuang">校园VC 大创社群</a>，社群正式迈入<strong>第 8 个年费周期</strong>。
+        </p>
+        <h3>① 向创业先行者取经：创享会</h3>
+        <p>
+          全年举办 <strong>6 期创享会（累计做到第 162 期）</strong>，聚焦 AI 应用、内容跨界和一人公司实战，听一线创业者讲大实话、少踩坑。精选回顾：
+          <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjI0NzA3NA==&amp;mid=2247525990&amp;idx=1&amp;sn=26c349d71795cbc8957851176c7e6f61&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">技术小白创业者：如何用 AI 构建学习与实战闭环</a>、
+          <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjI0NzA3NA==&amp;mid=2247527185&amp;idx=1&amp;sn=3a3881e361b85e7d9d65853e97149cb8&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">AI 时代，一个人凭什么也能开一家公司？</a>、
+          <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjI0NzA3NA==&amp;mid=2247525989&amp;idx=1&amp;sn=d2015d6b35c56c79b51e61bb22507c10&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">十年内容跨界前辈拆解大学生择业破局之道</a>。
+        </p>
+        <h3>② 与创始人面对面交流：创业问诊</h3>
+        <p>
+          创始人<a href="/about#founder">殷建松</a>全年举办 <strong>11 场一对一创业问诊</strong>，直接针对具体项目的冷启动、首批客户获取和商业模式把脉开方。每场问诊录音均可在小宇宙 App 收听<a href="https://www.xiaoyuzhoufm.com/podcast/621ef071dade2c0f9ef1a6ab" target="_blank" rel="noopener">「校园VC」播客</a>。
+        </p>
+        <h3>③ 每日前沿信息连接：免费日报群</h3>
+        <p>
+          2026 年新开免费日报群，已有 <strong>100+ 位伙伴</strong>每天准点阅读精选的《数创日报》和《加密创投日报》（详见<a href="/#daily">首页每日创投日报</a>），紧跟 AI 与数字科技动态并在群内碰撞机会。
+        </p>
+
+        <h2 id="frontier">03 前沿：发现 AI 与数字科技带来的新机会</h2>
+        <p><strong>做创造者，不光要会用工具，还得看得清方向。</strong></p>
+        <p>
+          校园VC 长期聚焦两条主线：<strong>AI</strong> 和 <strong>Crypto</strong>。AI 把做产品、起盘子的门槛打下来了；Crypto 则带来了全新的数字金融底座、协作方式和面向全球的创业机会。
+        </p>
+        <ul>
+          <li>
+            <strong>加密创投营</strong>：从比特币、以太坊到稳定币、DeFi，通过直播课、实战作业加项目投研带年轻人系统理解加密行业。2026 年<strong>第三期加密创投营圆满结束</strong>，<strong>第四期于 2027 年 1 月 7 日开课</strong>。免费配套教材见<a href="/learn/crypto-vc/">加密创投教程</a>，课程安排见<a href="/student#css">学生中心加密方向</a>。
+          </li>
+          <li>
+            <strong>CSS 播客</strong>：2026 年全年更新 <strong>38 期</strong>，累计播放 <strong>9 万+</strong>，订阅<strong>突破 1 万</strong>，并全新推出「周热点」栏目，紧扣 AI 创业、数字科技与产业趋势拆解一线经验（<a href="https://www.xiaoyuzhoufm.com/podcast/618929e0633ec15a3b46145e" target="_blank" rel="noopener">小宇宙收听 CSS 播客</a>）。
+          </li>
+        </ul>
+
+        <h2 id="campus-industry">04 走进高校，也走进产业</h2>
+        <p><strong>让创业课走出教室，把年轻人的创造力接进真实世界。</strong></p>
+        <p>
+          2026 年，校园VC 持续搭建连接高校、学生与产业的桥梁：
+        </p>
+        <ul>
+          <li>
+            <strong>在高校点燃创业火种</strong>：举办<a href="https://mp.weixin.qq.com/s?__biz=MzIzNjI0NzA3NA==&amp;mid=2247527048&amp;idx=1&amp;sn=82b352bdff9a5b1977994d840104a313&amp;scene=21#wechat_redirect" target="_blank" rel="noopener">北京科技大学第六届火种节</a>（了解<a href="/teacher/huozhong">3 小时课堂版火种节</a>）、走进对外经济贸易大学开展线下交流与招新、参与<a href="/about/media">全国创新创业师资训练营</a>分享 AI 时代的体验式教育。
+          </li>
+          <li>
+            <strong>去产业一线看真家伙</strong>：带学生走进 HICOOL 创业生态与科研产业一线访学，亲眼观察真实企业如何运转以及科研成果如何走向产业落地。
+          </li>
+          <li>
+            <strong>在开放日深度同伴连接</strong>：全年举办 <strong>3 次线下开放日</strong>（包括国庆开放日与<a href="/about/open-day-2026-11">初冬开放日</a>），让线上社群伙伴成为同一张桌子上的同行者。更多公开活动与媒体报道见<a href="/about/media">媒体报道与合作</a>。
+          </li>
+        </ul>
+
+        <h2 id="plan-2027">05 2027 年，我们要去哪里？</h2>
+        <p>「关山初度尘未洗，策马扬鞭再奋蹄。」2026 年跑通的 OPC 实战只是序幕，2027 年校园VC 将继续聚焦三件事：</p>
+        <ol>
+          <li>
+            <strong>升级数创班 OPC 体系，让更多大学生做出第一个产品</strong>：继续打磨<a href="/teacher/shuchuangban">数创班</a>课程和实战打法，把 OPC 实战课送进更多高校，让学生跑完「找问题—做产品—找用户—赚第一笔钱」的全流程。
+          </li>
+          <li>
+            <strong>深耕前沿投研与内容，让年轻人看见未来的机会</strong>：2027 年 1 月 7 日开营第四期加密创投营，持续做深 CSS 播客和每日精选日报，围绕 AI、Crypto 和数字科技帮助年轻人看懂新兴行业。
+          </li>
+          <li>
+            <strong>壮大实干者生态，让每一个大学生创业者找到同路人</strong>：把高校老师、产业资源和<a href="/dachuang">大创社群</a>连得更紧——让老师找到好用的实战教法，让学生找到第一批种子用户，让创业者找到能长期并肩的伙伴。
+          </li>
+        </ol>
+
+        <h2 id="join">06 如何加入我们？</h2>
+        <p>无论你是正在找方向的大学生、已经开干的年轻创业者，还是想把 AI 创业课带进校园的高校老师，都欢迎通过以下入口联系我们：</p>
+        <ul>
+          <li>
+            <strong>加入大创社群（找到创业同路人）</strong>：已进入第 8 个年费周期，常年提供创享会、一对一项目梳理、创始人问诊和资源对接。年费分三档：<strong>299 元</strong>（在校生）/ <strong>399 元</strong>（刚毕业创业者）/ <strong>499 元</strong>（连续创业者）。详情见<a href="/dachuang">大创社群介绍</a>。
+          </li>
+          <li>
+            <strong>预约加密创投营第四期（理解数字科技前沿）</strong>：2027 年 1 月 7 日开课，可先阅读免费<a href="/learn/crypto-vc/">加密创投教程</a>或查看<a href="/student#css">学生中心加密方向</a>。
+          </li>
+          <li>
+            <strong>免费加入日报群（每日获取前沿信息）</strong>：在「校园VC」微信公众号后台回复「日报」，或通过<a href="/#contact">首页联系方式</a>添加小助手（微信号：<code>campusvc</code>），每天早上免费收看《数创日报》+《加密创投日报》。
+          </li>
+          <li>
+            <strong>高校 AI 创业教育合作（老师与院校）</strong>：高校创业学院负责人、创业课教师或希望落地 OPC 实战项目与火种节的院校伙伴，请查看<a href="/teacher">教师中心合作方案</a>或发送邮件至 <a href="mailto:hi@xiaoyuanvc.com">hi@xiaoyuanvc.com</a>。
+          </li>
+        </ul>
+
+        <h2 id="faq">常见问题（FAQ）</h2>
+
+        <h3>校园VC 在 2026 年取得了哪些核心实战成果？</h3>
+        <p>
+          2026 年，校园VC 举办了 2 期数字创业精英班（第 10 期、第 11 期），带出 200+ 名学员，跑出 46 个可追溯的 OPC（一人公司）实战项目；大创社群迈入第 8 个年费周期，新增 70+ 名会员，全年举办 11 场一对一创业问诊、6 期创享会（累计 162 期）和 3 次线下开放日；CSS 播客全年更新 38 期，累计播放 9 万+，订阅突破 1 万；公众号粉丝达到 1.5 万，免费日报群聚集 100+ 位成员。
+        </p>
+
+        <h3>校园VC 推动的 OPC（一人公司）大学生创业实战有哪些真实案例？</h3>
+        <p>
+          在 2026 年第 11 期数创班的 46 个实战项目中，典型案例包括：A 团队（师范生用 AI 帮老师做微课，访谈 100 位用户，签下 3 笔付费订单并获 2 个复购意向，获当期第一名）；B 团队（帮家族机电老店通过 SEO 和 GEO 获取线上客户）；C 团队（用 AI 漫剧帮河南烩面馆做推广并获得老板反馈）；D 团队（从向雨伞厂推销视频转向自主拍短视频卖伞验证订单）。
+        </p>
+
+        <h3>校园VC 大创社群 2026–2027 年的费用和权益是什么？</h3>
+        <p>
+          校园VC 大创社群已进入第 8 个年费周期，常年提供创享会、一对一项目梳理、创始人创业问诊和资源对接。年费分为三档：299 元（在校生）、399 元（刚毕业的创业者）、499 元（连续创业者）。
+        </p>
+
+        <h3>高校老师和大学生在 2027 年可以如何参与校园VC？</h3>
+        <p>
+          大学生可以免费阅读官网<a href="/learn/digital-startup/">数字创业教程</a>与<a href="/learn/crypto-vc/">加密创投教程</a>、免费加入每日《数创日报》与《加密创投日报》学习群、加入<a href="/dachuang">大创社群</a>，或报名 2027 年 1 月 7 日开课的第四期加密创投营；高校创业学院与教师可以联系校园VC 合作引入<a href="/teacher/shuchuangban">数创班</a> OPC 实战课程或 3 小时课堂版<a href="/teacher/huozhong">火种节</a>。
+        </p>
+
+        <div class="report-source">
+          <p>
+            本文整理自校园VC 微信公众号 2026 年 12 月 31 日发布的原始报告：
+            <a href="https://mp.weixin.qq.com/s/r6eu-4OA9QIZUa4UzekS6Q" target="_blank" rel="noopener">《OPC 改变世界：校园VC 2026 年度影响力报告》</a>。
+          </p>
+          <p>
+            <a href="/about">← 返回关于校园VC</a> &nbsp;|&nbsp; <a href="/about/media">查看全部媒体报道与活动 →</a>
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <!-- ====== Footer ====== -->
+    <footer class="footer" id="footer">
+      <div class="container">
+        <div class="footer__inner">
+          <div class="footer__logo">
+            <img src="/assets/logo-white.png" alt="校园VC Logo" width="113" height="56" />
+          </div>
+          <p class="footer__slogan">10年推动100万大学生创业</p>
+
+          <nav class="footer__nav">
+            <a href="/">首页</a>
+            <a href="/student">我是学生</a>
+            <a href="/teacher">我是教师</a>
+            <a href="/resources/">资源中心</a>
+            <a href="/about">关于我们</a>
+            <a href="/about/media">媒体报道</a>
+            <a href="/#contact">联系我们</a>
+          </nav>
+
+          <div class="footer__divider"></div>
+
+          <div class="footer__bottom">
+            <div class="footer__filing">
+              <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2021017602号-1</a>
+              <a href="https://www.beian.gov.cn/" target="_blank" rel="noopener">京公网安备11010802035175号</a>
+            </div>
+            <p class="footer__copyright">© 2027 校园VC. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/main.js"></script>
+  </body>
+</html>

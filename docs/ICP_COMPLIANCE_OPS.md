@@ -190,3 +190,30 @@ Expected:
 - Both `/learn/` course entry points return HTTP 200 with their expected page markers.
 - Both ICP and public security filing numbers are present.
 - Certificate issuer is Let's Encrypt and expiry is not near.
+
+
+## Search and Legacy URL Maintenance Notes (2026-09-13)
+
+Carried forward during cleanup of local website research documents. This is documentation maintenance,
+not a live infrastructure audit. Old SEO action lists are retired; recheck current state before acting.
+
+- Preserve the two-origin arrangement above. A June 2026 report recorded a `www` to apex redirect;
+  that historical observation must not override the current requirement that `www` serves the Beijing
+  origin. Keep canonical signals consistent with the apex without making an unsolicited host migration.
+- A 2026-06-08 report recorded a Cloudflare Bulk Redirect Rule `retire learn.xiaoyuanvc.com`, linked to
+  `learn_xiaoyuanvc_retirement`, with 12 old learning-site URL mappings verified as `301 -> 200` at that
+  time. These rules live in Cloudflare, not the retired content repository. Preserve them unless a
+  replacement mapping has been verified. Their current dashboard state was not checked during cleanup.
+  Before changes, export the live mappings; afterward verify each old URL and final destination.
+- Historical `.html` and extensionless URLs in search reports are not by themselves evidence of a
+  current duplicate-page fault. Check the actual redirect and canonical before changing routing.
+- Local `scripts/generate-sitemap.mjs` currently derives sitemap entries from canonical/noindex and
+  emits `lastmod` only from a valid `dateModified` date. Do not replace it with the build date.
+  Local `teacher.html` uses `https://xiaoyuanvc.com/#org` for the organization ID and reference.
+  These source checks do not establish deployment or search-engine processing.
+- Crawler access, observed crawling, AI citations, traffic, and business outcomes require separate
+  evidence. Check live robots and actual WAF/bot identity before changing Cloudflare controls;
+  a request with a spoofed user agent alone does not establish official crawler access.
+
+The source archive and dated metrics are linked from
+已于 2026-11-18 清理的历史观察记录.

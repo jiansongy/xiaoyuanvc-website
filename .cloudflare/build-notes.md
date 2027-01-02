@@ -25,7 +25,7 @@
 ## 本地验证
 
 ```bash
-cd /Users/jasonyin/Desktop/Documents/Dev/XYVC
+cd /Users/oscaryin/Documents/Dev/XYVC
 bash build.sh
 ls dist/index.html dist/learn/index.html
 ```
